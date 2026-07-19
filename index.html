@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>
+Sistema Inteligente de Clasificación de Clientes
+</title>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+
+
+body{
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background:#f3f6f9;
+
+    margin:0;
+
+    padding:30px;
+
+    color:#333;
+
+}
+
+
+
+h1{
+
+    color:#12355b;
+
+    margin-bottom:5px;
+
+}
+
+
+
+.subtitulo{
+
+    color:#666;
+
+    font-size:18px;
+
+    margin-bottom:25px;
+
+}
+
+
+
+.container{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:12px;
+
+    margin-bottom:25px;
+
+    box-shadow:0px 3px 10px rgba(0,0,0,0.08);
+
+}
+
+
+
+.titulo-seccion{
+
+    color:#12355b;
+
+    border-bottom:2px solid #e5e7eb;
+
+    padding-bottom:10px;
+
+    margin-bottom:20px;
+
+}
+
+
+
+.cards{
+
+    display:flex;
+
+    gap:20px;
+
+    flex-wrap:wrap;
+
+}
+
+
+
+.card{
+
+    background:#ffffff;
+
+    border-radius:12px;
+
+    padding:20px;
+
+    flex:1;
+
+    min-width:150px;
+
+    text-align:center;
+
+    box-shadow:0px 2px 8px rgba(0,0,0,0.08);
+
+}
+
+
+
+.card h3{
+
+    margin:0;
+
+    color:#666;
+
+    font-size:16px;
+
+}
+
+
+
+.card p{
+
+    font-size:28px;
+
+    font-weight:bold;
+
+    color:#12355b;
+
+}
+
+
+
+.slider-container{
+
+    margin-bottom:25px;
+
+}
+
+
+
+.slider-container label{
+
+    display:block;
+
+    font-weight:bold;
+
+    margin-bottom:8px;
+
+    color:#12355b;
+
+}
+
+
+
+input[type=range]{
+
+    width:80%;
+
+}
+
+
+
+.valor{
+
+    font-weight:bold;
+
+    margin-left:10px;
+
+    color:#333;
+
+}
+
+
+
+.resultado-box{
+
+    text-align:center;
+
+    padding:30px;
+
+    border-radius:12px;
+
+}
+
+
+
+.resultado{
+
+    font-size:38px;
+
+    font-weight:bold;
+
+}
+
+
+
+.retail{
+
+    color:#d97706;
+
+}
+
+
+
+.horeca{
+
+    color:#2563eb;
+
+}
+
+
+
+.probabilidad{
+
+    margin-top:20px;
+
+}
+
+
+
+.barra{
+
+    height:25px;
+
+    border-radius:15px;
+
+    margin:10px 0;
+
+}
+
+
+
+.horeca-barra{
+
+    background:#2563eb;
+
+}
+
+
+
+.retail-barra{
+
+    background:#d97706;
+
+}
+
+
+
+.explicacion{
+
+    font-size:16px;
+
+    color:#555;
+
+    line-height:1.5;
+
+}
+
+
+
+footer{
+
+    text-align:center;
+
+    color:#777;
+
+    margin-top:30px;
+
+}
+
+
+
+</style>
+
+
+</head>
+
+
+
+<body>
+
+
+
+<h1>
+Sistema Inteligente de Clasificación de Clientes
+</h1>
+
+
+<div class="subtitulo">
+
+Predicción del canal comercial mediante Machine Learning
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+<h2 class="titulo-seccion">
+Desempeño del modelo
+</h2>
+
+
+
+<div class="cards">
+
+
+<div class="card">
+
+<h3>
+Accuracy
+</h3>
+
+<p>
+93.9%
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+Precision
+</h3>
+
+<p>
+92.7%
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+Recall
+</h3>
+
+<p>
+88.4%
+</p>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+F1-score
+</h3>
+
+<p>
+90.5%
+</p>
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="container">
+
+
+<h2 class="titulo-seccion">
+
+Características del cliente
+
+</h2>
+
+
+
+<div class="slider-container">
+
+<label>
+Fresh (USD)
+</label>
+
+
+<input 
+type="range"
+id="Fresh"
+min="3"
+max="112151"
+value="10000"
+oninput="actualizarValor('Fresh')">
+
+
+<span id="Fresh_valor" class="valor"></span>
+
+
+</div>
+
+
+
+
+
+
+<div class="slider-container">
+
+<label>
+Milk (USD)
+</label>
+
+
+<input 
+type="range"
+id="Milk"
+min="55"
+max="73498"
+value="5000"
+oninput="actualizarValor('Milk')">
+
+
+<span id="Milk_valor" class="valor"></span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="slider-container">
+
+<label>
+Grocery (USD)
+</label>
+
+
+<input 
+type="range"
+id="Grocery"
+min="3"
+max="92780"
+value="8000"
+oninput="actualizarValor('Grocery')">
+
+
+<span id="Grocery_valor" class="valor"></span>
+
+
+</div>
+
+
+
+
+
+
+<div class="slider-container">
+
+<label>
+Frozen (USD)
+</label>
+
+
+<input 
+type="range"
+id="Frozen"
+min="25"
+max="60869"
+value="2000"
+oninput="actualizarValor('Frozen')">
+
+
+<span id="Frozen_valor" class="valor"></span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="slider-container">
+
+<label>
+Detergents_Paper (USD)
+</label>
+
+
+<input 
+type="range"
+id="Detergents_Paper"
+min="3"
+max="40827"
+value="4000"
+oninput="actualizarValor('Detergents_Paper')">
+
+
+<span id="Detergents_Paper_valor" class="valor"></span>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="slider-container">
+
+<label>
+Delicassen (USD)
+</label>
+
+
+<input 
+type="range"
+id="Delicassen"
+min="3"
+max="47943"
+value="800"
+oninput="actualizarValor('Delicassen')">
+
+
+<span id="Delicassen_valor" class="valor"></span>
+
+
+</div>
+
+
+
+</div>
+
+<div class="container">
+
+
+<h2 class="titulo-seccion">
+Resultado del modelo
+</h2>
+
+
+
+<div class="resultado-box">
+
+
+<div id="resultado" class="resultado"></div>
+
+
+<div class="probabilidad">
+
+
+<p>
+Probabilidad Horeca:
+<span id="ph"></span>
+</p>
+
+
+<div 
+id="barraHoreca"
+class="barra horeca-barra">
+</div>
+
+
+
+<p>
+Probabilidad Retail:
+<span id="pr"></span>
+</p>
+
+
+<div 
+id="barraRetail"
+class="barra retail-barra">
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+<h2 class="titulo-seccion">
+
+Interpretabilidad del modelo (SHAP)
+
+</h2>
+
+
+
+<p class="explicacion">
+
+Los valores SHAP muestran la contribución de cada variable
+en la decisión del modelo. Valores positivos aumentan la
+probabilidad de pertenecer al canal Retail, mientras que
+valores negativos favorecen la clasificación como Horeca.
+
+</p>
+
+
+
+<canvas id="shapChart"></canvas>
+
+
+</div>
+
+
+
+
+
+<div class="container">
+
+
+<h2 class="titulo-seccion">
+
+¿Cómo funciona el prototipo?
+
+</h2>
+
+
+
+<p class="explicacion">
+
+1. El usuario ingresa las características de gasto del cliente.
+
+<br><br>
+
+2. El sistema identifica patrones similares aprendidos
+por un modelo Random Forest entrenado con clientes históricos.
+
+<br><br>
+
+3. La predicción final se acompaña con una explicación
+basada en valores SHAP para entender la decisión del modelo.
+
+</p>
+
+
+</div>
+
+
+
+<footer>
+
+Random Forest Classifier | Clasificación Horeca vs Retail
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+const clientes = [{"id": 0, "variables_originales": {"Fresh": 14100.0, "Milk": 2132.0, "Grocery": 3445.0, "Frozen": 1336.0, "Detergents_Paper": 1491.0, "Delicassen": 548.0}, "variables_escaladas": {"Fresh": 0.16620840615985477, "Milk": -0.4970527754808188, "Grocery": -0.4747268744822433, "Frozen": -0.357986566296814, "Detergents_Paper": -0.29197115838803844, "Delicassen": -0.34678925263795085}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.009714272956220248, "Milk": 0.079890646181632, "Grocery": 0.10840599742116325, "Frozen": -0.008929464780768762, "Detergents_Paper": 0.14135293229242848, "Delicassen": -0.007207136859533641}}, {"id": 1, "variables_originales": {"Fresh": 28257.0, "Milk": 944.0, "Grocery": 2146.0, "Frozen": 3881.0, "Detergents_Paper": 600.0, "Delicassen": 270.0}, "variables_escaladas": {"Fresh": 1.2868493830107162, "Milk": -0.6582033884333905, "Grocery": -0.6115738043603985, "Frozen": 0.16684730199395514, "Detergents_Paper": -0.4790603908455324, "Delicassen": -0.4454793213003401}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.006072674244107177, "Milk": 0.05991471877522732, "Grocery": 0.10303685423265767, "Frozen": 0.006237989634825427, "Detergents_Paper": 0.14178307806930363, "Delicassen": -0.0032466136574200058}}, {"id": 2, "variables_originales": {"Fresh": 11002.0, "Milk": 7075.0, "Grocery": 4945.0, "Frozen": 1152.0, "Detergents_Paper": 120.0, "Delicassen": 395.0}, "variables_escaladas": {"Fresh": -0.07902333405939847, "Milk": 0.17345857117285324, "Grocery": -0.3167050155005397, "Frozen": -0.39593133319877927, "Detergents_Paper": -0.5798492029438457, "Delicassen": -0.4011042904269636}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.92, "probabilidad_retail": 0.08, "shap": {"Fresh": -0.03775431209025109, "Milk": -0.045216700816647075, "Grocery": 0.07131734716143534, "Frozen": -0.013335196142804621, "Detergents_Paper": 0.26322976710407175, "Delicassen": 0.005557796082896882}}, {"id": 3, "variables_originales": {"Fresh": 1479.0, "Milk": 14982.0, "Grocery": 11924.0, "Frozen": 662.0, "Detergents_Paper": 3891.0, "Delicassen": 3508.0}, "variables_escaladas": {"Fresh": -0.8328457556565414, "Milk": 1.2460325582233458, "Grocery": 0.41851802038833313, "Frozen": -0.4969798972311867, "Detergents_Paper": 0.21197290210352784, "Delicassen": 0.704011478443604}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.12, "probabilidad_retail": 0.88, "shap": {"Fresh": -0.0006552500174314773, "Milk": 0.10881500411476987, "Grocery": 0.1765537060962446, "Frozen": 0.03195870891894783, "Detergents_Paper": 0.24375821592011584, "Delicassen": -0.004229086331348573}}, {"id": 4, "variables_originales": {"Fresh": 918.0, "Milk": 20655.0, "Grocery": 13567.0, "Frozen": 1465.0, "Detergents_Paper": 6846.0, "Delicassen": 806.0}, "variables_escaladas": {"Fresh": -0.8772534400538948, "Milk": 2.0155674296711066, "Grocery": 0.5916046299262925, "Frozen": -0.3313839851535884, "Detergents_Paper": 0.8324540265837689, "Delicassen": -0.2551991889153018}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.08, "probabilidad_retail": 0.92, "shap": {"Fresh": -0.004863618505884641, "Milk": 0.10259146937655021, "Grocery": 0.16949876343794698, "Frozen": 0.010012917911661107, "Detergents_Paper": 0.3140390035358796, "Delicassen": 0.0049227629451445536}}, {"id": 5, "variables_originales": {"Fresh": 42786.0, "Milk": 286.0, "Grocery": 471.0, "Frozen": 1388.0, "Detergents_Paper": 32.0, "Delicassen": 22.0}, "variables_escaladas": {"Fresh": 2.436937166627737, "Milk": -0.747460209412172, "Grocery": -0.7880315468899676, "Frozen": -0.34726304521582385, "Detergents_Paper": -0.5983271518285365, "Delicassen": -0.533519382553119}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.011422303957826126, "Milk": 0.07179492855963832, "Grocery": 0.08965853070466169, "Frozen": -0.005963620750422748, "Detergents_Paper": 0.15047679347357945, "Delicassen": -0.003590234646581564}}, {"id": 6, "variables_originales": {"Fresh": 10379.0, "Milk": 17972.0, "Grocery": 4748.0, "Frozen": 4686.0, "Detergents_Paper": 1547.0, "Delicassen": 3265.0}, "variables_escaladas": {"Fresh": -0.1283388195844452, "Milk": 1.651622063886805, "Grocery": -0.3374585529801368, "Frozen": 0.33285565719005306, "Detergents_Paper": -0.2802124636432352, "Delicassen": 0.6177464184257602}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.81, "probabilidad_retail": 0.19, "shap": {"Fresh": -0.03413330800686736, "Milk": -0.096048225228783, "Grocery": 0.08088851270535795, "Frozen": 0.022022065470764563, "Detergents_Paper": 0.16423377401086847, "Delicassen": -0.003164117652639944}}, {"id": 7, "variables_originales": {"Fresh": 10766.0, "Milk": 1175.0, "Grocery": 2067.0, "Frozen": 2096.0, "Detergents_Paper": 301.0, "Delicassen": 167.0}, "variables_escaladas": {"Fresh": -0.09770464157771473, "Milk": -0.6268685470259461, "Grocery": -0.619896288933435, "Frozen": -0.20125818126695763, "Detergents_Paper": -0.5418434217151067, "Delicassen": -0.4820443467400023}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.007686985597274527, "Milk": 0.07382393333581729, "Grocery": 0.10398547530378263, "Frozen": -0.0007053287045621104, "Detergents_Paper": 0.1607391067602556, "Delicassen": -0.00635749979931795}}, {"id": 8, "variables_originales": {"Fresh": 5417.0, "Milk": 9933.0, "Grocery": 10487.0, "Frozen": 38.0, "Detergents_Paper": 7572.0, "Delicassen": 1282.0}, "variables_escaladas": {"Fresh": -0.521121225965315, "Milk": 0.5611424531749157, "Grocery": 0.2671330794838611, "Frozen": -0.6256621502030688, "Detergents_Paper": 0.9848971048824677, "Delicassen": -0.08621907134948419}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.28, "probabilidad_retail": 0.72, "shap": {"Fresh": -0.03619110709364727, "Milk": 0.1007999522739515, "Grocery": 0.12152844858321571, "Frozen": -0.08941466027342133, "Detergents_Paper": 0.2937293492862903, "Delicassen": 0.005749315924909234}}, {"id": 9, "variables_originales": {"Fresh": 22647.0, "Milk": 9776.0, "Grocery": 13792.0, "Frozen": 2915.0, "Detergents_Paper": 4482.0, "Delicassen": 5778.0}, "variables_escaladas": {"Fresh": 0.8427725390371813, "Milk": 0.5398456129109815, "Grocery": 0.615307908773548, "Frozen": -0.03236272424136236, "Detergents_Paper": 0.33606912699957603, "Delicassen": 1.5098620391041206}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.07, "probabilidad_retail": 0.93, "shap": {"Fresh": -0.0025360267653273005, "Milk": 0.12406043503807507, "Grocery": 0.15584574277560653, "Frozen": 0.025425495440968938, "Detergents_Paper": 0.31601699801622996, "Delicassen": -0.012611345804254957}}, {"id": 10, "variables_originales": {"Fresh": 694.0, "Milk": 8533.0, "Grocery": 10518.0, "Frozen": 443.0, "Detergents_Paper": 6907.0, "Delicassen": 156.0}, "variables_escaladas": {"Fresh": -0.8949848505797543, "Milk": 0.3712343234328277, "Grocery": 0.270398864569483, "Frozen": -0.5421424187068953, "Detergents_Paper": 0.8452626047879295, "Delicassen": -0.48594934945685947}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.07, "probabilidad_retail": 0.93, "shap": {"Fresh": -0.002504499617486264, "Milk": 0.08677222537204987, "Grocery": 0.1592018158265914, "Frozen": 0.01801744282609048, "Detergents_Paper": 0.33621786977645085, "Delicassen": 0.008496444517601596}}, {"id": 11, "variables_originales": {"Fresh": 2126.0, "Milk": 3289.0, "Grocery": 3281.0, "Frozen": 1535.0, "Detergents_Paper": 235.0, "Delicassen": 4365.0}, "variables_escaladas": {"Fresh": -0.7816304761465811, "Milk": -0.34010727111539324, "Grocery": -0.4920039310642429, "Frozen": -0.31694847600610165, "Detergents_Paper": -0.5557018833786248, "Delicassen": 1.008246690111473}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.006200412852301563, "Milk": 0.04384319831099673, "Grocery": 0.11849959871396877, "Frozen": -0.004505824755738145, "Detergents_Paper": 0.1613601088971516, "Delicassen": 0.0008020329846237182}}, {"id": 12, "variables_originales": {"Fresh": 11800.0, "Milk": 2713.0, "Grocery": 3558.0, "Frozen": 2121.0, "Detergents_Paper": 706.0, "Delicassen": 51.0}, "variables_escaladas": {"Fresh": -0.015855184061024003, "Milk": -0.41824090163785227, "Grocery": -0.46282256110562164, "Frozen": -0.19610264228571236, "Detergents_Paper": -0.45680286150715493, "Delicassen": -0.5232243753904957}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.01137622212235325, "Milk": 0.04275363786654758, "Grocery": 0.11975387652482422, "Frozen": -0.0019223395907121672, "Detergents_Paper": 0.17251712624732984, "Delicassen": -0.017927377626935387}}, {"id": 13, "variables_originales": {"Fresh": 9790.0, "Milk": 1786.0, "Grocery": 5109.0, "Frozen": 3570.0, "Detergents_Paper": 182.0, "Delicassen": 1043.0}, "variables_escaladas": {"Fresh": -0.17496293029753113, "Milk": -0.5439872132599348, "Grocery": -0.2994279589185401, "Frozen": 0.10271239706726389, "Detergents_Paper": -0.5668306480478136, "Delicassen": -0.17106413037938}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.008630665952161403, "Milk": 0.07779106449024728, "Grocery": 0.03973373654082961, "Frozen": 0.010254716852783265, "Detergents_Paper": 0.17629115477044985, "Delicassen": 0.008358694596552333}}, {"id": 14, "variables_originales": {"Fresh": 14531.0, "Milk": 15488.0, "Grocery": 30243.0, "Frozen": 437.0, "Detergents_Paper": 14841.0, "Delicassen": 1867.0}, "variables_escaladas": {"Fresh": 0.20032553980559337, "Milk": 1.3146707822587005, "Grocery": 2.348386310178885, "Frozen": -0.5433797480623942, "Detergents_Paper": 2.5112176780962994, "Delicassen": 0.1214560731379177}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.0, "probabilidad_retail": 1.0, "shap": {"Fresh": 0.022136818883813584, "Milk": 0.12262471032844507, "Grocery": 0.18376498310937722, "Frozen": 0.015993484082945465, "Detergents_Paper": 0.3190430167998264, "Delicassen": 0.012638285496890667}}, {"id": 15, "variables_originales": {"Fresh": 2615.0, "Milk": 873.0, "Grocery": 1524.0, "Frozen": 1103.0, "Detergents_Paper": 514.0, "Delicassen": 468.0}, "variables_escaladas": {"Fresh": -0.7429221737039682, "Milk": -0.6678344435845965, "Grocery": -0.6771002018848117, "Frozen": -0.40603618960202004, "Detergents_Paper": -0.4971183863464802, "Delicassen": -0.37518927239691174}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.006637887282788391, "Milk": 0.06959928443054728, "Grocery": 0.10694163020209299, "Frozen": -0.0033053565651311283, "Detergents_Paper": 0.14382646145458536, "Delicassen": -0.006625430940604759}}, {"id": 16, "variables_originales": {"Fresh": 11908.0, "Milk": 8053.0, "Grocery": 19847.0, "Frozen": 1069.0, "Detergents_Paper": 6374.0, "Delicassen": 698.0}, "variables_escaladas": {"Fresh": -0.007306111128913174, "Milk": 0.3061229646641118, "Grocery": 1.2531894795296914, "Frozen": -0.4130477226165136, "Detergents_Paper": 0.7333450280204274, "Delicassen": -0.29353921558989904}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": 0.02239357768048081, "Milk": 0.08058854871788872, "Grocery": 0.14206471035883317, "Frozen": 0.03223178246504277, "Detergents_Paper": 0.3503156867922097, "Delicassen": 0.008606992686843229}}, {"id": 17, "variables_originales": {"Fresh": 5181.0, "Milk": 22044.0, "Grocery": 21531.0, "Frozen": 1740.0, "Detergents_Paper": 7353.0, "Delicassen": 4985.0}, "variables_escaladas": {"Fresh": -0.5398025334836313, "Milk": 2.203983424108078, "Grocery": 1.4305953532131506, "Frozen": -0.27467305635989037, "Detergents_Paper": 0.9389122093626123, "Delicassen": 1.2283468432434204}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": -0.0016278847912311642, "Milk": 0.11868830805598962, "Grocery": 0.1815585831428654, "Frozen": 0.023592883536660756, "Detergents_Paper": 0.323966340409351, "Delicassen": -0.0099769316523376}}, {"id": 18, "variables_originales": {"Fresh": 8040.0, "Milk": 3795.0, "Grocery": 2070.0, "Frozen": 6340.0, "Detergents_Paper": 918.0, "Delicassen": 291.0}, "variables_escaladas": {"Fresh": -0.31348957503080843, "Milk": -0.2714690470800386, "Grocery": -0.6195802452154716, "Frozen": 0.6739461161892406, "Detergents_Paper": -0.4122878028303999, "Delicassen": -0.43802431611361287}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.009646759909371437, "Milk": 0.02114011574993316, "Grocery": 0.1315656797566759, "Frozen": 0.023150426733296925, "Detergents_Paper": 0.14954064805195044, "Delicassen": -0.0019514090837840278}}, {"id": 19, "variables_originales": {"Fresh": 18044.0, "Milk": 1080.0, "Grocery": 2000.0, "Frozen": 2555.0, "Detergents_Paper": 118.0, "Delicassen": 1266.0}, "variables_escaladas": {"Fresh": 0.4784078843473095, "Milk": -0.6397551701155878, "Grocery": -0.6269545986346178, "Frozen": -0.10660248557129434, "Detergents_Paper": -0.5802691563275887, "Delicassen": -0.09189907530127638}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.005991463899316589, "Milk": 0.06604008727828001, "Grocery": 0.10068926021640534, "Frozen": -0.0013171646759961473, "Detergents_Paper": 0.14759314154950384, "Delicassen": 0.006784840829824716}}, {"id": 20, "variables_originales": {"Fresh": 20049.0, "Milk": 1891.0, "Grocery": 2362.0, "Frozen": 5343.0, "Detergents_Paper": 411.0, "Delicassen": 933.0}, "variables_escaladas": {"Fresh": 0.637119840170293, "Milk": -0.5297441035292783, "Grocery": -0.5888186566670333, "Frozen": 0.4683432216171789, "Detergents_Paper": -0.5187459856092432, "Delicassen": -0.2101141575479513}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0013309262244871815, "Milk": 0.0685012974073928, "Grocery": 0.08748521763163693, "Frozen": 0.014919179383624064, "Detergents_Paper": 0.14543827335601114, "Delicassen": 0.0061238072955490525}}, {"id": 21, "variables_originales": {"Fresh": 13779.0, "Milk": 1970.0, "Grocery": 1648.0, "Frozen": 596.0, "Detergents_Paper": 227.0, "Delicassen": 436.0}, "variables_escaladas": {"Fresh": 0.14079866161163648, "Milk": -0.5190278590652604, "Grocery": -0.6640370615423242, "Frozen": -0.5105905201416743, "Detergents_Paper": -0.5573816969135967, "Delicassen": -0.3865492803004961}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.006750153754472615, "Milk": 0.07127045910317728, "Grocery": 0.095602000118636, "Frozen": -0.0012262796986662636, "Detergents_Paper": 0.1653977258119313, "Delicassen": -0.0004950502819047317}}, {"id": 22, "variables_originales": {"Fresh": 14903.0, "Milk": 2032.0, "Grocery": 2479.0, "Frozen": 576.0, "Detergents_Paper": 955.0, "Delicassen": 328.0}, "variables_escaladas": {"Fresh": 0.2297723465717529, "Milk": -0.5106176418909679, "Grocery": -0.5764929516664604, "Frozen": -0.5147149513266704, "Detergents_Paper": -0.40451866523115493, "Delicassen": -0.4248893069750934}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.008987109720931188, "Milk": 0.0794939509867798, "Grocery": 0.10801366410020923, "Frozen": 0.0009623148823082436, "Detergents_Paper": 0.1369294883757833, "Delicassen": -0.0026136073254483844}}, {"id": 23, "variables_originales": {"Fresh": 630.0, "Milk": 11095.0, "Grocery": 23998.0, "Frozen": 787.0, "Detergents_Paper": 9529.0, "Delicassen": 72.0}, "variables_escaladas": {"Fresh": -0.9000509678728571, "Milk": 0.7187662008608487, "Grocery": 1.6904886372850592, "Frozen": -0.4712022023249603, "Detergents_Paper": 1.3958214908749658, "Delicassen": -0.5157693702037685}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.05, "probabilidad_retail": 0.95, "shap": {"Fresh": 0.0009259677170525442, "Milk": 0.08728308810107628, "Grocery": 0.18294330245457233, "Frozen": 0.028818447435871992, "Detergents_Paper": 0.32596567168392576, "Delicassen": 0.00026482130879915307}}, {"id": 24, "variables_originales": {"Fresh": 56082.0, "Milk": 3504.0, "Grocery": 8906.0, "Frozen": 18028.0, "Detergents_Paper": 1480.0, "Delicassen": 2498.0}, "variables_escaladas": {"Fresh": 3.4894230342698256, "Milk": -0.3109428083335726, "Grocery": 0.10057804011714552, "Frozen": 3.0842637007010323, "Detergents_Paper": -0.2942809019986248, "Delicassen": 0.34546122898672216}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.94, "probabilidad_retail": 0.06, "shap": {"Fresh": 0.05434570629350782, "Milk": 0.05850836685692018, "Grocery": -0.09438616667133501, "Frozen": 0.05499751774519954, "Detergents_Paper": 0.17488036709958663, "Delicassen": 0.015452909974822281}}, {"id": 25, "variables_originales": {"Fresh": 3347.0, "Milk": 4051.0, "Grocery": 6996.0, "Frozen": 239.0, "Detergents_Paper": 1538.0, "Delicassen": 301.0}, "variables_escaladas": {"Fresh": -0.6849784571641059, "Milk": -0.23674298907005678, "Grocery": -0.10063646031955703, "Frozen": -0.5842116167938568, "Detergents_Paper": -0.2821022538700786, "Delicassen": -0.4344743136437427}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.86, "probabilidad_retail": 0.14, "shap": {"Fresh": -0.002323738102850988, "Milk": 0.021996296310192072, "Grocery": 0.02334343249989897, "Frozen": 0.005596504285827722, "Detergents_Paper": 0.15777889250494417, "Delicassen": -0.022592686199310492}}, {"id": 26, "variables_originales": {"Fresh": 3.0, "Milk": 333.0, "Grocery": 7021.0, "Frozen": 15601.0, "Detergents_Paper": 15.0, "Delicassen": 550.0}, "variables_escaladas": {"Fresh": -0.9496830857287227, "Milk": -0.7410847221994018, "Grocery": -0.09800276266986196, "Frozen": 2.583763976401741, "Detergents_Paper": -0.6018967555903517, "Delicassen": -0.3460792521439768}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.9, "probabilidad_retail": 0.1, "shap": {"Fresh": -0.023550650212570672, "Milk": 0.061356533669021635, "Grocery": 0.01397890043113089, "Frozen": 0.02592374855570942, "Detergents_Paper": 0.15631642051928032, "Delicassen": -0.01022625166387043}}, {"id": 27, "variables_originales": {"Fresh": 3157.0, "Milk": 4888.0, "Grocery": 2500.0, "Frozen": 4477.0, "Detergents_Paper": 273.0, "Delicassen": 2165.0}, "variables_escaladas": {"Fresh": -0.7000184928780046, "Milk": -0.12320505721710848, "Grocery": -0.5742806456407166, "Frozen": 0.28975535130684255, "Detergents_Paper": -0.5477227690875083, "Delicassen": 0.22724614674004723}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": 0.0031964013289686012, "Milk": -0.00043158984299375945, "Grocery": 0.13080939240850098, "Frozen": 0.006736945245142197, "Detergents_Paper": 0.17099817064622622, "Delicassen": -0.007510618487143667}}, {"id": 28, "variables_originales": {"Fresh": 112151.0, "Milk": 29627.0, "Grocery": 18148.0, "Frozen": 16745.0, "Detergents_Paper": 4948.0, "Delicassen": 8550.0}, "variables_escaladas": {"Fresh": 7.927737573441327, "Milk": 3.232607243989688, "Grocery": 1.0742033872564152, "Frozen": 2.819681440183525, "Detergents_Paper": 0.4339182654116885, "Delicassen": 2.4939227237521173}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.37, "probabilidad_retail": 0.63, "shap": {"Fresh": -0.051554976642186195, "Milk": 0.08672313936936211, "Grocery": 0.09297857337197078, "Frozen": -0.10453194519019618, "Detergents_Paper": 0.2971529636997763, "Delicassen": -0.014566455907428505}}, {"id": 29, "variables_originales": {"Fresh": 1502.0, "Milk": 1979.0, "Grocery": 2262.0, "Frozen": 425.0, "Detergents_Paper": 483.0, "Delicassen": 395.0}, "variables_escaladas": {"Fresh": -0.8310251197543326, "Milk": -0.517807021088347, "Grocery": -0.5993534472658135, "Frozen": -0.5458544067733919, "Detergents_Paper": -0.5036276637944963, "Delicassen": -0.4011042904269636}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.009532248891671388, "Milk": 0.06422859837943264, "Grocery": 0.10393515023635114, "Frozen": 0.001833195638589987, "Detergents_Paper": 0.14321080999045635, "Delicassen": 0.00012319594554248685}}, {"id": 30, "variables_originales": {"Fresh": 31614.0, "Milk": 489.0, "Grocery": 1495.0, "Frozen": 3242.0, "Detergents_Paper": 111.0, "Delicassen": 615.0}, "variables_escaladas": {"Fresh": 1.5525830666504943, "Milk": -0.7199235305995692, "Grocery": -0.680155291158458, "Frozen": 0.035071725633325855, "Detergents_Paper": -0.581738993170689, "Delicassen": -0.32300423608982104}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.014493895113293378, "Milk": 0.06689299291369001, "Grocery": 0.08797417150028224, "Frozen": 0.0032108991768545364, "Detergents_Paper": 0.152478936680016, "Delicassen": -0.001252194085434854}}, {"id": 31, "variables_originales": {"Fresh": 22321.0, "Milk": 3216.0, "Grocery": 1447.0, "Frozen": 2208.0, "Detergents_Paper": 178.0, "Delicassen": 2602.0}, "variables_escaladas": {"Fresh": 0.8169670040754393, "Milk": -0.3500096235948021, "Grocery": -0.6852119906458725, "Frozen": -0.17816136663097878, "Detergents_Paper": -0.5676705548152995, "Delicassen": 0.38238125467337136}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.004330738113457501, "Milk": 0.03975114548824411, "Grocery": 0.10500477729641694, "Frozen": -0.0001819733819891801, "Detergents_Paper": 0.1621632916853204, "Delicassen": 0.0027307220972512666}}, {"id": 32, "variables_originales": {"Fresh": 3009.0, "Milk": 521.0, "Grocery": 854.0, "Frozen": 3470.0, "Detergents_Paper": 949.0, "Delicassen": 727.0}, "variables_escaladas": {"Fresh": -0.7117338891183046, "Milk": -0.7155827733483214, "Grocery": -0.7476832988966393, "Frozen": 0.08209024114228278, "Detergents_Paper": -0.40577852538238385, "Delicassen": -0.2832442084272757}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.0024064881241726557, "Milk": 0.07237620131646165, "Grocery": 0.11425454876479141, "Frozen": 0.0036781059154277485, "Detergents_Paper": 0.1167065441065265, "Delicassen": 0.004376813071321274}}, {"id": 33, "variables_originales": {"Fresh": 27329.0, "Milk": 1449.0, "Grocery": 1947.0, "Frozen": 2436.0, "Detergents_Paper": 204.0, "Delicassen": 1333.0}, "variables_escaladas": {"Fresh": 1.2133906822607268, "Milk": -0.5897008130621374, "Grocery": -0.6325380376519713, "Frozen": -0.13114285112202187, "Detergents_Paper": -0.5622111608266409, "Delicassen": -0.06811405875314658}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.007539102415867435, "Milk": 0.07411142905774908, "Grocery": 0.09053724391900203, "Frozen": -0.0013863868726904057, "Detergents_Paper": 0.15027715036651496, "Delicassen": 0.002720162412258145}}, {"id": 34, "variables_originales": {"Fresh": 660.0, "Milk": 8494.0, "Grocery": 18622.0, "Frozen": 133.0, "Detergents_Paper": 6740.0, "Delicassen": 776.0}, "variables_escaladas": {"Fresh": -0.8976762253917152, "Milk": 0.36594402553286953, "Grocery": 1.1241382946946334, "Frozen": -0.6060711020743368, "Detergents_Paper": 0.8101964972453913, "Delicassen": -0.26584919632491216}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.03, "probabilidad_retail": 0.97, "shap": {"Fresh": 0.0050999615294205925, "Milk": 0.0911459607531545, "Grocery": 0.18727553465616084, "Frozen": 0.03821232906802492, "Detergents_Paper": 0.31998184188099366, "Delicassen": 0.004485670813543086}}, {"id": 35, "variables_originales": {"Fresh": 14438.0, "Milk": 2295.0, "Grocery": 1733.0, "Frozen": 3220.0, "Detergents_Paper": 585.0, "Delicassen": 1561.0}, "variables_escaladas": {"Fresh": 0.1929638381140535, "Milk": -0.4749420432322757, "Grocery": -0.655082489533361, "Frozen": 0.030534851329830016, "Detergents_Paper": -0.4822100412236047, "Delicassen": 0.012825997559892104}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.005097205966241939, "Milk": 0.07612824347331344, "Grocery": 0.10686366638443384, "Frozen": 0.003949761372900052, "Detergents_Paper": 0.14312519147204184, "Delicassen": -0.0011709554377464123}}, {"id": 36, "variables_originales": {"Fresh": 2787.0, "Milk": 1698.0, "Grocery": 2510.0, "Frozen": 65.0, "Detergents_Paper": 477.0, "Delicassen": 52.0}, "variables_escaladas": {"Fresh": -0.7293069834787547, "Milk": -0.5559242957008661, "Grocery": -0.5732271665808385, "Frozen": -0.620094168103324, "Detergents_Paper": -0.5048875239457252, "Delicassen": -0.5228693751435086}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.94, "probabilidad_retail": 0.06, "shap": {"Fresh": -0.015266786859877141, "Milk": 0.06317168086922248, "Grocery": 0.09679390082637561, "Frozen": -0.011231532074960767, "Detergents_Paper": 0.13921286707603844, "Delicassen": -0.008881428538097489}}, {"id": 37, "variables_originales": {"Fresh": 1531.0, "Milk": 8397.0, "Grocery": 6981.0, "Frozen": 247.0, "Detergents_Paper": 2505.0, "Delicassen": 1236.0}, "variables_escaladas": {"Fresh": -0.8287295353558954, "Milk": 0.3527861051150249, "Grocery": -0.10221667890937407, "Frozen": -0.5825618443198582, "Detergents_Paper": -0.07905479283035168, "Delicassen": -0.10254908271088672}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.78, "probabilidad_retail": 0.22, "shap": {"Fresh": 0.08297359862684117, "Milk": -0.0843166344374952, "Grocery": 0.09485985946491057, "Frozen": -0.002818201898615241, "Detergents_Paper": -0.024358392009914763, "Delicassen": 0.037458471552974756}}, {"id": 38, "variables_originales": {"Fresh": 3103.0, "Milk": 14069.0, "Grocery": 21955.0, "Frozen": 1668.0, "Detergents_Paper": 6792.0, "Delicassen": 1452.0}, "variables_escaladas": {"Fresh": -0.70429302934406, "Milk": 1.1221853278986842, "Grocery": 1.4752628653519788, "Frozen": -0.28952100862587676, "Detergents_Paper": 0.8211152852227086, "Delicassen": -0.02586902936169218}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.06, "probabilidad_retail": 0.94, "shap": {"Fresh": -0.008278502675054552, "Milk": 0.10477200480575538, "Grocery": 0.16903377776408457, "Frozen": 0.02569686681066568, "Detergents_Paper": 0.30547856995746725, "Delicassen": 0.0194985820383797}}, {"id": 39, "variables_originales": {"Fresh": 24929.0, "Milk": 1801.0, "Grocery": 2475.0, "Frozen": 2216.0, "Detergents_Paper": 412.0, "Delicassen": 1047.0}, "variables_escaladas": {"Fresh": 1.023411283769375, "Milk": -0.5419524832984125, "Grocery": -0.5769143432904116, "Frozen": -0.1765115941569803, "Detergents_Paper": -0.5185360089173718, "Delicassen": -0.16964412939143195}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.004937115310259246, "Milk": 0.06961500777143886, "Grocery": 0.08702222482785792, "Frozen": -0.0012792374038054645, "Detergents_Paper": 0.15337967801134608, "Delicassen": 0.00012391278160442937}}, {"id": 40, "variables_originales": {"Fresh": 6373.0, "Milk": 780.0, "Grocery": 950.0, "Frozen": 878.0, "Detergents_Paper": 288.0, "Delicassen": 285.0}, "variables_escaladas": {"Fresh": -0.4454460988995932, "Milk": -0.6804497693460352, "Grocery": -0.7375698999218102, "Frozen": -0.4524360404332275, "Detergents_Paper": -0.544573118709436, "Delicassen": -0.4401543175955349}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0020571501266036913, "Milk": 0.07320912775591441, "Grocery": 0.10606564695423913, "Frozen": -0.007617854452936718, "Detergents_Paper": 0.1513847157962074, "Delicassen": -0.0013000848813268752}}, {"id": 41, "variables_originales": {"Fresh": 11210.0, "Milk": 3576.0, "Grocery": 5119.0, "Frozen": 561.0, "Detergents_Paper": 1682.0, "Delicassen": 2398.0}, "variables_escaladas": {"Fresh": -0.06255845285681465, "Milk": -0.3011761045182652, "Grocery": -0.2983744798586621, "Frozen": -0.5178082747154176, "Detergents_Paper": -0.2518656102405846, "Delicassen": 0.309961204288021}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.87, "probabilidad_retail": 0.13, "shap": {"Fresh": -0.028063329244247277, "Milk": 0.07786556328754252, "Grocery": 0.023889009898443923, "Frozen": 0.005725579735315208, "Detergents_Paper": 0.11205585430794289, "Delicassen": 0.0023260233137040983}}, {"id": 42, "variables_originales": {"Fresh": 10362.0, "Milk": 9232.0, "Grocery": 11009.0, "Frozen": 737.0, "Detergents_Paper": 3537.0, "Delicassen": 2342.0}, "variables_escaladas": {"Fresh": -0.1296845069904256, "Milk": 0.46605273963977023, "Grocery": 0.32212468640949393, "Frozen": -0.4815132802874509, "Detergents_Paper": 0.13764115318102182, "Delicassen": 0.2900811904567483}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.19, "probabilidad_retail": 0.81, "shap": {"Fresh": 0.031365931374849984, "Milk": 0.10232354316222118, "Grocery": 0.08349936136163574, "Frozen": 0.02376951304120856, "Detergents_Paper": 0.24425175356218573, "Delicassen": 0.0009911961991975005}}, {"id": 43, "variables_originales": {"Fresh": 5283.0, "Milk": 13316.0, "Grocery": 20399.0, "Frozen": 1809.0, "Detergents_Paper": 8752.0, "Delicassen": 172.0}, "variables_escaladas": {"Fresh": -0.5317284090477488, "Milk": 1.0200418838302612, "Grocery": 1.3113415236349584, "Frozen": -0.26044376877165343, "Detergents_Paper": 1.2326696012908211, "Delicassen": -0.4802693455050673}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.03, "probabilidad_retail": 0.97, "shap": {"Fresh": -0.00283500590729609, "Milk": 0.09905336314766328, "Grocery": 0.1712827500520678, "Frozen": 0.026406743913161577, "Detergents_Paper": 0.34409662474425234, "Delicassen": 0.0081968227514496}}, {"id": 44, "variables_originales": {"Fresh": 2362.0, "Milk": 6551.0, "Grocery": 11364.0, "Frozen": 913.0, "Detergents_Paper": 5957.0, "Delicassen": 791.0}, "variables_escaladas": {"Fresh": -0.7629491686282649, "Milk": 0.10237867118367174, "Grocery": 0.3595231930351638, "Frozen": -0.44521828585948414, "Detergents_Paper": 0.6457847475100178, "Delicassen": -0.26052419262010695}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.01, "probabilidad_retail": 0.99, "shap": {"Fresh": 0.003717435758647275, "Milk": 0.10824693741675989, "Grocery": 0.18555172528754219, "Frozen": 0.032295541577809055, "Detergents_Paper": 0.33656169146789827, "Delicassen": -0.0001720328073586793}}, {"id": 45, "variables_originales": {"Fresh": 8475.0, "Milk": 1931.0, "Grocery": 1883.0, "Frozen": 5004.0, "Detergents_Paper": 3593.0, "Delicassen": 987.0}, "variables_escaladas": {"Fresh": -0.2790558090542509, "Milk": -0.5243181569652186, "Grocery": -0.6392803036351906, "Frozen": 0.39843411303149295, "Detergents_Paper": 0.14939984792582503, "Delicassen": -0.19094414421065264}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.65, "probabilidad_retail": 0.35, "shap": {"Fresh": -0.04608663248293803, "Milk": 0.12494947640410314, "Grocery": 0.1462111675305621, "Frozen": 0.021811561392422078, "Detergents_Paper": -0.2785720072018235, "Delicassen": 0.005485135656375423}}, {"id": 46, "variables_originales": {"Fresh": 15177.0, "Milk": 2024.0, "Grocery": 3810.0, "Frozen": 2665.0, "Detergents_Paper": 232.0, "Delicassen": 610.0}, "variables_escaladas": {"Fresh": 0.2514616612328489, "Milk": -0.5117028312037799, "Grocery": -0.4362748887966954, "Frozen": -0.08391811405381513, "Detergents_Paper": -0.5563318134542392, "Delicassen": -0.3247792373247561}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.007020804190310209, "Milk": 0.07140603721663812, "Grocery": 0.09459128659209606, "Frozen": -0.0020261243372755957, "Detergents_Paper": 0.16796864474723697, "Delicassen": -0.001120338729684345}}, {"id": 47, "variables_originales": {"Fresh": 11519.0, "Milk": 6152.0, "Grocery": 10868.0, "Frozen": 584.0, "Detergents_Paper": 5121.0, "Delicassen": 1476.0}, "variables_escaladas": {"Fresh": -0.03809860530105311, "Milk": 0.04825485420717667, "Grocery": 0.3072706316652138, "Frozen": -0.513065178852672, "Detergents_Paper": 0.4702442331054556, "Delicassen": -0.017349023434003897}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": 0.025430923311168478, "Milk": 0.12132444636909331, "Grocery": 0.1312958265376809, "Frozen": 0.016249933907587423, "Detergents_Paper": 0.3248380252769051, "Delicassen": 0.017062143298863578}}, {"id": 48, "variables_originales": {"Fresh": 5041.0, "Milk": 1115.0, "Grocery": 2856.0, "Frozen": 7496.0, "Detergents_Paper": 256.0, "Delicassen": 375.0}, "variables_escaladas": {"Fresh": -0.5508846650622935, "Milk": -0.6350074668720356, "Grocery": -0.5367767911090588, "Frozen": 0.9123382386820221, "Detergents_Paper": -0.5512923728493236, "Delicassen": -0.4082042953667039}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": 0.01000262361121292, "Milk": 0.04450402365564946, "Grocery": 0.1004064993724326, "Frozen": 0.016639134089304203, "Detergents_Paper": 0.13553913571980694, "Delicassen": -0.0032927151497051457}}, {"id": 49, "variables_originales": {"Fresh": 2083.0, "Milk": 5007.0, "Grocery": 1563.0, "Frozen": 1120.0, "Detergents_Paper": 147.0, "Delicassen": 1550.0}, "variables_escaladas": {"Fresh": -0.7850342737028845, "Milk": -0.10706286618903099, "Grocery": -0.6729916335512873, "Frozen": -0.4025304230947732, "Detergents_Paper": -0.5741798322633156, "Delicassen": 0.008920994843034973}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0022791895236548383, "Milk": 0.008628418456548286, "Grocery": 0.14520112292263201, "Frozen": -0.007970002187494654, "Detergents_Paper": 0.17931264328013552, "Delicassen": -0.0036526706967750827}}, {"id": 50, "variables_originales": {"Fresh": 14276.0, "Milk": 803.0, "Grocery": 3045.0, "Frozen": 485.0, "Detergents_Paper": 100.0, "Delicassen": 518.0}, "variables_escaladas": {"Fresh": 0.18014022871588725, "Milk": -0.6773298500717009, "Grocery": -0.5168660368773642, "Frozen": -0.5334811132184033, "Detergents_Paper": -0.5840487367812754, "Delicassen": -0.35743926004756116}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.007209670157158088, "Milk": 0.07191280201698268, "Grocery": 0.09326633685672016, "Frozen": 0.001799977514790763, "Detergents_Paper": 0.16370563329420545, "Delicassen": 0.00032362177316003313}}, {"id": 51, "variables_originales": {"Fresh": 16225.0, "Milk": 1825.0, "Grocery": 1765.0, "Frozen": 853.0, "Detergents_Paper": 170.0, "Delicassen": 1067.0}, "variables_escaladas": {"Fresh": 0.33441933190740586, "Milk": -0.5386969153599767, "Grocery": -0.6517113565417513, "Frozen": -0.4575915794144728, "Detergents_Paper": -0.5693503683502714, "Delicassen": -0.16254412445169172}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.015592959965464571, "Milk": 0.07472248981735581, "Grocery": 0.092508333432073, "Frozen": -0.0070879041256469676, "Detergents_Paper": 0.15977591389982, "Delicassen": 0.009472828240563606}}, {"id": 52, "variables_originales": {"Fresh": 3884.0, "Milk": 3801.0, "Grocery": 1641.0, "Frozen": 876.0, "Detergents_Paper": 397.0, "Delicassen": 4829.0}, "variables_escaladas": {"Fresh": -0.6424705667516659, "Milk": -0.27065515509542964, "Grocery": -0.6647744968842388, "Frozen": -0.45284848355172713, "Detergents_Paper": -0.5216856592954441, "Delicassen": 1.1729668047134465}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.004719344725685907, "Milk": 0.022318044784759704, "Grocery": 0.12904334300155804, "Frozen": -0.011269292710833819, "Detergents_Paper": 0.17119230928777024, "Delicassen": -0.0022050477902391214}}, {"id": 53, "variables_originales": {"Fresh": 9785.0, "Milk": 848.0, "Grocery": 1172.0, "Frozen": 1677.0, "Detergents_Paper": 200.0, "Delicassen": 406.0}, "variables_escaladas": {"Fresh": -0.17535872071105477, "Milk": -0.6712256601871338, "Grocery": -0.7141826647925181, "Frozen": -0.28766501459262844, "Detergents_Paper": -0.5630510675941268, "Delicassen": -0.3971992877101065}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.008358385795600932, "Milk": 0.07373037000000084, "Grocery": 0.10537957978708232, "Frozen": -0.00759841776058688, "Detergents_Paper": 0.16287600658367798, "Delicassen": -0.002230451515872131}}, {"id": 54, "variables_originales": {"Fresh": 5963.0, "Milk": 3648.0, "Grocery": 6192.0, "Frozen": 425.0, "Detergents_Paper": 1716.0, "Delicassen": 750.0}, "variables_escaladas": {"Fresh": -0.4779009128085325, "Milk": -0.29140940070295784, "Grocery": -0.18533617673375014, "Frozen": -0.5458544067733919, "Detergents_Paper": -0.2447264027169541, "Delicassen": -0.27507920274657444}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.91, "probabilidad_retail": 0.09, "shap": {"Fresh": 0.004751839190707984, "Milk": 0.04421757060564863, "Grocery": 0.037950287509120904, "Frozen": 0.006452688411571527, "Detergents_Paper": 0.12440915247251094, "Delicassen": 0.01601716310914156}}, {"id": 55, "variables_originales": {"Fresh": 608.0, "Milk": 1106.0, "Grocery": 1533.0, "Frozen": 830.0, "Detergents_Paper": 90.0, "Delicassen": 195.0}, "variables_escaladas": {"Fresh": -0.9017924456923612, "Milk": -0.636228304848949, "Grocery": -0.6761520707309214, "Frozen": -0.46233467527721844, "Detergents_Paper": -0.5861485036999903, "Delicassen": -0.472104339824366}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0011215465977147173, "Milk": 0.06789359548909552, "Grocery": 0.11249893382012045, "Frozen": -0.0028887793402365067, "Detergents_Paper": 0.14866310711644284, "Delicassen": -0.003489702384435788}}, {"id": 56, "variables_originales": {"Fresh": 4414.0, "Milk": 1610.0, "Grocery": 1431.0, "Frozen": 3498.0, "Detergents_Paper": 387.0, "Delicassen": 834.0}, "variables_escaladas": {"Fresh": -0.6005167829181591, "Milk": -0.5678613781417973, "Grocery": -0.6868975571416773, "Frozen": 0.08786444480127749, "Detergents_Paper": -0.5237854262141589, "Delicassen": -0.24525918199966545}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0047705583712074826, "Milk": 0.06952196417953732, "Grocery": 0.09533297825379296, "Frozen": 0.0034260393255813345, "Detergents_Paper": 0.14282221928083463, "Delicassen": 0.007924941887747491}}, {"id": 57, "variables_originales": {"Fresh": 2771.0, "Milk": 6939.0, "Grocery": 15541.0, "Frozen": 2693.0, "Detergents_Paper": 6600.0, "Delicassen": 1115.0}, "variables_escaladas": {"Fresh": -0.7305735128020303, "Milk": 0.1550103528550504, "Grocery": 0.7995613963462144, "Frozen": -0.07814391039482042, "Detergents_Paper": 0.7807997603833833, "Delicassen": -0.14550411259631515}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.14, "probabilidad_retail": 0.86, "shap": {"Fresh": -0.03019464560986191, "Milk": 0.10125811085783103, "Grocery": 0.12185531346689436, "Frozen": 0.02446448523417154, "Detergents_Paper": 0.31474213768693776, "Delicassen": 0.004075897065325073}}, {"id": 58, "variables_originales": {"Fresh": 3097.0, "Milk": 4230.0, "Grocery": 16483.0, "Frozen": 575.0, "Detergents_Paper": 241.0, "Delicassen": 2080.0}, "variables_escaladas": {"Fresh": -0.7047679778402884, "Milk": -0.21246187819588983, "Grocery": 0.8987991237867242, "Frozen": -0.5149211728859203, "Detergents_Paper": -0.5544420232273959, "Delicassen": 0.1970711257461512}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.72, "probabilidad_retail": 0.28, "shap": {"Fresh": -0.015984275701661013, "Milk": 0.010778120151824486, "Grocery": -0.18118500224878015, "Frozen": -0.01952469131551609, "Detergents_Paper": 0.2642474963483095, "Delicassen": -0.014532945935475456}}, {"id": 59, "variables_originales": {"Fresh": 7864.0, "Milk": 542.0, "Grocery": 4042.0, "Frozen": 9735.0, "Detergents_Paper": 165.0, "Delicassen": 46.0}, "variables_escaladas": {"Fresh": -0.3274213975868409, "Milk": -0.7127341514021901, "Grocery": -0.41183417460752525, "Frozen": 1.3740683098423492, "Detergents_Paper": -0.5704002518096288, "Delicassen": -0.5249993766254307}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.007044914987790516, "Milk": 0.07230060184251273, "Grocery": 0.08793922054273366, "Frozen": 0.024274856108141313, "Detergents_Paper": 0.1465246255135359, "Delicassen": -0.010195687720431926}}, {"id": 60, "variables_originales": {"Fresh": 161.0, "Milk": 7460.0, "Grocery": 24773.0, "Frozen": 617.0, "Detergents_Paper": 11783.0, "Delicassen": 2410.0}, "variables_escaladas": {"Fresh": -0.9371761086613754, "Milk": 0.22568330685192745, "Grocery": 1.7721332644256058, "Frozen": -0.5062598673974282, "Detergents_Paper": 1.869108954353295, "Delicassen": 0.3142212072518651}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.1, "probabilidad_retail": 0.9, "shap": {"Fresh": -0.006366707215097631, "Milk": 0.08704316328716949, "Grocery": 0.19588142230126582, "Frozen": 0.025971470813878614, "Detergents_Paper": 0.3042467663497904, "Delicassen": -0.030574816835708656}}, {"id": 61, "variables_originales": {"Fresh": 13134.0, "Milk": 9347.0, "Grocery": 14316.0, "Frozen": 3141.0, "Detergents_Paper": 5079.0, "Delicassen": 1894.0}, "variables_escaladas": {"Fresh": 0.0897416982670857, "Milk": 0.48165233601144175, "Grocery": 0.6705102115111564, "Frozen": 0.014243348149094939, "Detergents_Paper": 0.46142521204685316, "Delicassen": 0.131041079806567}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": 0.02975140056604117, "Milk": 0.11303774963319776, "Grocery": 0.1426499797113015, "Frozen": 0.011428572426944318, "Detergents_Paper": 0.3218972286763429, "Delicassen": 0.017436367687470856}}, {"id": 62, "variables_originales": {"Fresh": 15587.0, "Milk": 1014.0, "Grocery": 3970.0, "Frozen": 910.0, "Detergents_Paper": 139.0, "Delicassen": 1378.0}, "variables_escaladas": {"Fresh": 0.28391647514178814, "Milk": -0.6487079819462862, "Grocery": -0.41941922383864705, "Frozen": -0.44583695053723355, "Detergents_Paper": -0.5758596457982874, "Delicassen": -0.052139047638731055}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.011197466382066087, "Milk": 0.07255013647289264, "Grocery": 0.09890309334146377, "Frozen": -0.007394776857201044, "Detergents_Paper": 0.15833530249821678, "Delicassen": 0.002602412225394851}}, {"id": 63, "variables_originales": {"Fresh": 12579.0, "Milk": 11114.0, "Grocery": 17569.0, "Frozen": 805.0, "Detergents_Paper": 6457.0, "Delicassen": 1519.0}, "variables_escaladas": {"Fresh": 0.0458089623659606, "Milk": 0.721343525478777, "Grocery": 1.0132069496894776, "Frozen": -0.4674902142584637, "Detergents_Paper": 0.7507730934457608, "Delicassen": -0.002084012813562391}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.03, "probabilidad_retail": 0.97, "shap": {"Fresh": 0.025125846447692897, "Milk": 0.10468068797264499, "Grocery": 0.1408016927470874, "Frozen": 0.029515021913981244, "Detergents_Paper": 0.3267036855172031, "Delicassen": 0.019374364102688668}}, {"id": 64, "variables_originales": {"Fresh": 11314.0, "Milk": 3090.0, "Grocery": 2062.0, "Frozen": 35009.0, "Detergents_Paper": 71.0, "Delicassen": 2698.0}, "variables_escaladas": {"Fresh": -0.05432601225552274, "Milk": -0.36710135527159005, "Grocery": -0.6204230284633739, "Frozen": 6.586111998322075, "Detergents_Paper": -0.5901380608455485, "Delicassen": 0.4164612783841245}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.011182753312436284, "Milk": 0.04503472222400478, "Grocery": 0.09872053987435735, "Frozen": 0.026299172160865362, "Detergents_Paper": 0.15160632113065353, "Delicassen": 0.0033206992212564635}}, {"id": 65, "variables_originales": {"Fresh": 23632.0, "Milk": 6730.0, "Grocery": 3842.0, "Frozen": 8620.0, "Detergents_Paper": 385.0, "Delicassen": 819.0}, "variables_escaladas": {"Fresh": 0.9207432505013402, "Milk": 0.1266597820578387, "Grocery": -0.4329037558050858, "Frozen": 1.1441312712788099, "Detergents_Paper": -0.5242053795979019, "Delicassen": -0.2505841857044706}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": 0.00966877986639103, "Milk": -0.05897813663013846, "Grocery": 0.12170706619028272, "Frozen": 0.017505367505233793, "Detergents_Paper": 0.20278063666915733, "Delicassen": 0.01111498769777456}}, {"id": 66, "variables_originales": {"Fresh": 9658.0, "Milk": 2182.0, "Grocery": 1909.0, "Frozen": 5639.0, "Detergents_Paper": 215.0, "Delicassen": 323.0}, "variables_escaladas": {"Fresh": -0.18541179721455547, "Milk": -0.49027034227574423, "Grocery": -0.6365412580795078, "Frozen": 0.529384803155123, "Detergents_Paper": -0.5599014172160545, "Delicassen": -0.4266643082100285}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.005789472369592753, "Milk": 0.06818661386973643, "Grocery": 0.09844516177872291, "Frozen": 0.013116978574450136, "Detergents_Paper": 0.1532145095810344, "Delicassen": -0.0033750901356500262}}, {"id": 67, "variables_originales": {"Fresh": 9434.0, "Milk": 1042.0, "Grocery": 1235.0, "Frozen": 436.0, "Detergents_Paper": 256.0, "Delicassen": 396.0}, "variables_escaladas": {"Fresh": -0.20314320774041497, "Milk": -0.6449098193514444, "Grocery": -0.7075457467152866, "Frozen": -0.543585969621644, "Detergents_Paper": -0.5512923728493236, "Delicassen": -0.4007492901799766}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.014306237372967181, "Milk": 0.0699389899471295, "Grocery": 0.09940926160072223, "Frozen": 0.0007194616673790987, "Detergents_Paper": 0.1593019583360292, "Delicassen": -0.0012647328795918045}}, {"id": 68, "variables_originales": {"Fresh": 10683.0, "Milk": 21858.0, "Grocery": 15400.0, "Frozen": 3635.0, "Detergents_Paper": 282.0, "Delicassen": 5120.0}, "variables_escaladas": {"Fresh": -0.1042747624422073, "Milk": 2.178752772585201, "Grocery": 0.7847073416019342, "Frozen": 0.1161167984185016, "Detergents_Paper": -0.545832978860665, "Delicassen": 1.276271876586667}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.76, "probabilidad_retail": 0.24, "shap": {"Fresh": -0.015965356781134886, "Milk": -0.09703234876871643, "Grocery": -0.11527071308638502, "Frozen": 0.0029645711024466593, "Detergents_Paper": 0.2976358781674399, "Delicassen": 0.011466670665051006}}, {"id": 69, "variables_originales": {"Fresh": 4692.0, "Milk": 6128.0, "Grocery": 8025.0, "Frozen": 1619.0, "Detergents_Paper": 4515.0, "Delicassen": 3105.0}, "variables_escaladas": {"Fresh": -0.5785108359262442, "Milk": 0.044999286268740876, "Grocery": 0.007766534941891622, "Frozen": -0.29962586502911753, "Detergents_Paper": 0.3429983578313351, "Delicassen": 0.5609463789078383}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.15, "probabilidad_retail": 0.85, "shap": {"Fresh": -0.02116664302311901, "Milk": 0.1330540818183076, "Grocery": 0.06709031218640668, "Frozen": 0.031792837400955835, "Detergents_Paper": 0.31447133320688864, "Delicassen": 0.0009593771118584999}}, {"id": 70, "variables_originales": {"Fresh": 24904.0, "Milk": 3836.0, "Grocery": 5330.0, "Frozen": 3443.0, "Detergents_Paper": 454.0, "Delicassen": 3178.0}, "variables_escaladas": {"Fresh": 1.0214323317017566, "Milk": -0.2659074518518774, "Grocery": -0.2761460716952358, "Frozen": 0.07652225904253789, "Detergents_Paper": -0.5097169878587694, "Delicassen": 0.5868613969378902}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": 0.017162579949580144, "Milk": 0.031878104119666496, "Grocery": 0.05038406959832362, "Frozen": 0.009058069273110347, "Detergents_Paper": 0.1964069825272939, "Delicassen": -0.001091104169273414}}, {"id": 71, "variables_originales": {"Fresh": 10405.0, "Milk": 1596.0, "Grocery": 1096.0, "Frozen": 8425.0, "Detergents_Paper": 399.0, "Delicassen": 318.0}, "variables_escaladas": {"Fresh": -0.12628070943412223, "Milk": -0.5697604594392182, "Grocery": -0.7221891056475911, "Frozen": 1.1039180672250966, "Detergents_Paper": -0.5212657059117011, "Delicassen": -0.42843930944496356}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.009225288419181119, "Milk": 0.07342226348174295, "Grocery": 0.09046132916673787, "Frozen": 0.009102099633517637, "Detergents_Paper": 0.14957329868439626, "Delicassen": 0.0004649987514875449}}, {"id": 72, "variables_originales": {"Fresh": 9193.0, "Milk": 4885.0, "Grocery": 2157.0, "Frozen": 327.0, "Detergents_Paper": 780.0, "Delicassen": 548.0}, "variables_escaladas": {"Fresh": -0.22222030567225487, "Milk": -0.12361200320941294, "Grocery": -0.6104149773945328, "Frozen": -0.5660641195798735, "Detergents_Paper": -0.44126458630866494, "Delicassen": -0.34678925263795085}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.96, "probabilidad_retail": 0.04, "shap": {"Fresh": -0.013593499328512738, "Milk": 0.0017041167094160707, "Grocery": 0.14052816416515762, "Frozen": 0.001124373377670551, "Detergents_Paper": 0.15482245399177583, "Delicassen": -0.0007869076168061678}}, {"id": 73, "variables_originales": {"Fresh": 16823.0, "Milk": 928.0, "Grocery": 2743.0, "Frozen": 11559.0, "Detergents_Paper": 332.0, "Delicassen": 3486.0}, "variables_escaladas": {"Fresh": 0.3817558653648343, "Milk": -0.6603737670590144, "Grocery": -0.5486811044856805, "Frozen": 1.7502164339140045, "Detergents_Paper": -0.5353341442670907, "Delicassen": 0.6962014730098898}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.006009943116646503, "Milk": 0.06473887769820194, "Grocery": 0.08638524370373246, "Frozen": 0.03057468240580688, "Detergents_Paper": 0.1350396328745608, "Delicassen": 0.003070207733045568}}, {"id": 74, "variables_originales": {"Fresh": 26373.0, "Milk": 36423.0, "Grocery": 22019.0, "Frozen": 5154.0, "Detergents_Paper": 4337.0, "Delicassen": 16523.0}, "variables_escaladas": {"Fresh": 1.137715555195005, "Milk": 4.154475565223423, "Grocery": 1.4820051313351983, "Frozen": 0.4293673469189646, "Detergents_Paper": 0.3056225066782106, "Delicassen": 5.324339692979562}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.43, "probabilidad_retail": 0.57, "shap": {"Fresh": -0.02669469085360478, "Milk": 0.09432126574939614, "Grocery": 0.10922205095175058, "Frozen": -0.0680889290251784, "Detergents_Paper": 0.23291709158679239, "Delicassen": -0.09547548970785769}}, {"id": 75, "variables_originales": {"Fresh": 14755.0, "Milk": 899.0, "Grocery": 1382.0, "Frozen": 1765.0, "Detergents_Paper": 56.0, "Delicassen": 749.0}, "variables_escaladas": {"Fresh": 0.21805695033145286, "Milk": -0.6643075783179577, "Grocery": -0.6920596045350796, "Frozen": -0.2695175173786451, "Detergents_Paper": -0.5932877112236208, "Delicassen": -0.27543420299356147}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.011974926599783976, "Milk": 0.06800275957758944, "Grocery": 0.10035100264478217, "Frozen": -0.005104980802991463, "Detergents_Paper": 0.15694111896584903, "Delicassen": 0.005583727513255841}}, {"id": 76, "variables_originales": {"Fresh": 4155.0, "Milk": 367.0, "Grocery": 1390.0, "Frozen": 2306.0, "Detergents_Paper": 86.0, "Delicassen": 130.0}, "variables_escaladas": {"Fresh": -0.6210187263386842, "Milk": -0.7364726676199511, "Grocery": -0.6912168212871772, "Frozen": -0.1579516538244973, "Detergents_Paper": -0.5869884104674762, "Delicassen": -0.49517935587852174}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.003217322878275065, "Milk": 0.0742243768490211, "Grocery": 0.10879650739513345, "Frozen": -0.0025510395767382133, "Detergents_Paper": 0.14809627537089962, "Delicassen": -0.007984741617889743}}, {"id": 77, "variables_originales": {"Fresh": 35942.0, "Milk": 38369.0, "Grocery": 59598.0, "Frozen": 3254.0, "Detergents_Paper": 26701.0, "Delicassen": 2017.0}, "variables_escaladas": {"Fresh": 1.8951792485965653, "Milk": 4.418447865564926, "Grocery": 5.440874090450824, "Frozen": 0.03754638434432359, "Detergents_Paper": 5.001541243692122, "Delicassen": 0.1747061101859695}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.13, "probabilidad_retail": 0.87, "shap": {"Fresh": -0.07911019566048738, "Milk": 0.10789785013323347, "Grocery": 0.1720040327802639, "Frozen": 0.015814566629410453, "Detergents_Paper": 0.32429267758666286, "Delicassen": 0.005302367232214456}}, {"id": 78, "variables_originales": {"Fresh": 29729.0, "Milk": 4786.0, "Grocery": 7326.0, "Frozen": 6130.0, "Detergents_Paper": 361.0, "Delicassen": 1083.0}, "variables_escaladas": {"Fresh": 1.4033700807520784, "Milk": -0.1370412209554606, "Grocery": -0.06587165134358225, "Frozen": 0.6306395887467803, "Detergents_Paper": -0.5292448202028176, "Delicassen": -0.15686412049989953}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.96, "probabilidad_retail": 0.04, "shap": {"Fresh": 0.04140551525560037, "Milk": 0.008634397945027121, "Grocery": 0.02001534371714733, "Frozen": 0.020199275577541656, "Detergents_Paper": 0.19130133648143768, "Delicassen": 0.0022428323219467216}}, {"id": 79, "variables_originales": {"Fresh": 796.0, "Milk": 5878.0, "Grocery": 2109.0, "Frozen": 340.0, "Detergents_Paper": 232.0, "Delicassen": 776.0}, "variables_escaladas": {"Fresh": -0.8869107261438719, "Milk": 0.011087120243368023, "Grocery": -0.6154716768819473, "Frozen": -0.5633832393096259, "Detergents_Paper": -0.5563318134542392, "Delicassen": -0.26584919632491216}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.97, "probabilidad_retail": 0.03, "shap": {"Fresh": 0.0034563030287914397, "Milk": -0.07041985876238316, "Grocery": 0.1585313792093849, "Frozen": 0.005010537808643925, "Detergents_Paper": 0.18698277647228612, "Delicassen": 0.010237563541977732}}, {"id": 80, "variables_originales": {"Fresh": 18692.0, "Milk": 3838.0, "Grocery": 593.0, "Frozen": 4634.0, "Detergents_Paper": 28.0, "Delicassen": 1215.0}, "variables_escaladas": {"Fresh": 0.5297023219399745, "Milk": -0.26563615452367445, "Grocery": -0.7751791023594556, "Frozen": 0.3221321361090629, "Detergents_Paper": -0.5991670585960224, "Delicassen": -0.11000408789761397}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.0017177233982910724, "Milk": 0.02406128991160618, "Grocery": 0.11114518152815032, "Frozen": 0.008850031878879549, "Detergents_Paper": 0.17350248351524397, "Delicassen": 0.007957437863112015}}, {"id": 81, "variables_originales": {"Fresh": 2121.0, "Milk": 1601.0, "Grocery": 2453.0, "Frozen": 560.0, "Detergents_Paper": 179.0, "Delicassen": 712.0}, "variables_escaladas": {"Fresh": -0.7820262665601048, "Milk": -0.5690822161187108, "Grocery": -0.5792319972221432, "Frozen": -0.5180144962746674, "Detergents_Paper": -0.567460578123428, "Delicassen": -0.2885692121320809}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.002262662705715336, "Milk": 0.06932848875518671, "Grocery": 0.10075164343440439, "Frozen": 0.0037396486245148647, "Detergents_Paper": 0.14736749325136064, "Delicassen": 0.00487408993894999}}, {"id": 82, "variables_originales": {"Fresh": 5981.0, "Milk": 14641.0, "Grocery": 20521.0, "Frozen": 2005.0, "Detergents_Paper": 12218.0, "Delicassen": 445.0}, "variables_escaladas": {"Fresh": -0.4764760673198473, "Milk": 1.1997763637647372, "Grocery": 1.3241939681654702, "Frozen": -0.22002434315869043, "Detergents_Paper": 1.9604488153173916, "Delicassen": -0.383354278077613}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.0, "probabilidad_retail": 1.0, "shap": {"Fresh": 0.00978350735022303, "Milk": 0.10958029730055596, "Grocery": 0.16430928140474746, "Frozen": 0.0251616825709126, "Detergents_Paper": 0.3553612874535995, "Delicassen": 0.012005242621259894}}, {"id": 83, "variables_originales": {"Fresh": 2708.0, "Milk": 2160.0, "Grocery": 2642.0, "Frozen": 502.0, "Detergents_Paper": 965.0, "Delicassen": 1522.0}, "variables_escaladas": {"Fresh": -0.7355604720124284, "Milk": -0.49325461288597705, "Grocery": -0.5593212429904486, "Frozen": -0.5299753467111564, "Detergents_Paper": -0.40241889831244004, "Delicassen": -0.0010190120726013558}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.94, "probabilidad_retail": 0.06, "shap": {"Fresh": -0.02435054986327443, "Milk": 0.07116156535265715, "Grocery": 0.11174926596345484, "Frozen": 0.011755599570845742, "Detergents_Paper": 0.10333566290246082, "Delicassen": -0.009852842627442801}}, {"id": 84, "variables_originales": {"Fresh": 22925.0, "Milk": 73498.0, "Grocery": 32114.0, "Frozen": 987.0, "Detergents_Paper": 20070.0, "Delicassen": 903.0}, "variables_escaladas": {"Fresh": 0.8647784860290962, "Milk": 9.183649786786216, "Grocery": 2.545492242282063, "Frozen": -0.4299578904749981, "Detergents_Paper": 3.6091857998922987, "Delicassen": -0.22076416495756165}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": -0.013213148956604073, "Milk": 0.11552094517795507, "Grocery": 0.18344593943867055, "Frozen": 0.029571373131289443, "Detergents_Paper": 0.32085847508211407, "Delicassen": 1.7714827873260275e-05}}, {"id": 85, "variables_originales": {"Fresh": 1982.0, "Milk": 3218.0, "Grocery": 1493.0, "Frozen": 1541.0, "Detergents_Paper": 356.0, "Delicassen": 1449.0}, "variables_escaladas": {"Fresh": -0.7930292400560622, "Milk": -0.3497383262665991, "Grocery": -0.6803659869704336, "Frozen": -0.3157111466506028, "Detergents_Paper": -0.530294703662175, "Delicassen": -0.026934030102653217}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.004172593418140313, "Milk": 0.034477038438959426, "Grocery": 0.12323204304553166, "Frozen": -0.0033659317463370633, "Detergents_Paper": 0.1572247610958262, "Delicassen": -0.0035966161171388225}}, {"id": 86, "variables_originales": {"Fresh": 25066.0, "Milk": 5010.0, "Grocery": 5026.0, "Frozen": 9806.0, "Detergents_Paper": 1092.0, "Delicassen": 960.0}, "variables_escaladas": {"Fresh": 1.034255941099923, "Milk": -0.10665592019672653, "Grocery": -0.3081718351155277, "Frozen": 1.3887100405490858, "Detergents_Paper": -0.37575185844476133, "Delicassen": -0.20052915087930198}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": 0.025737682467083065, "Milk": 0.02287758701149129, "Grocery": 0.06026417070080662, "Frozen": 0.03680950016658868, "Detergents_Paper": 0.14846872895901833, "Delicassen": 0.01964103199371301}}, {"id": 87, "variables_originales": {"Fresh": 76237.0, "Milk": 3473.0, "Grocery": 7102.0, "Frozen": 16538.0, "Detergents_Paper": 778.0, "Delicassen": 918.0}, "variables_escaladas": {"Fresh": 5.0848541911836564, "Milk": -0.3151479169207188, "Grocery": -0.08946958228484998, "Frozen": 2.7769935774188137, "Detergents_Paper": -0.44168453969240795, "Delicassen": -0.21543916125275647}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.93, "probabilidad_retail": 0.07, "shap": {"Fresh": 0.04198842268693757, "Milk": 0.044347624520806476, "Grocery": 0.009650764058539119, "Frozen": 0.030110116176512793, "Detergents_Paper": 0.11845342129541106, "Delicassen": 0.009248352560494458}}, {"id": 88, "variables_originales": {"Fresh": 18073.0, "Milk": 4613.0, "Grocery": 3444.0, "Frozen": 4324.0, "Detergents_Paper": 914.0, "Delicassen": 715.0}, "variables_escaladas": {"Fresh": 0.4807034687457467, "Milk": -0.1605084398450186, "Grocery": -0.4748322223882311, "Frozen": 0.25820345274162143, "Detergents_Paper": -0.41312770959788586, "Delicassen": -0.28750421139111987}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.98, "probabilidad_retail": 0.02, "shap": {"Fresh": -0.005065982824854447, "Milk": 0.002234648661787868, "Grocery": 0.12088701171017618, "Frozen": 0.013869307447538495, "Detergents_Paper": 0.16579172882104984, "Delicassen": 0.006081987483003089}}, {"id": 89, "variables_originales": {"Fresh": 11170.0, "Milk": 10769.0, "Grocery": 8814.0, "Frozen": 2194.0, "Detergents_Paper": 1976.0, "Delicassen": 143.0}, "variables_escaladas": {"Fresh": -0.06572477616500384, "Milk": 0.6745447363637626, "Grocery": 0.09088603276626771, "Frozen": -0.18104846846047615, "Detergents_Paper": -0.19013246283036775, "Delicassen": -0.4905643526676906}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.29, "probabilidad_retail": 0.71, "shap": {"Fresh": 0.05460698229482687, "Milk": 0.13085186347012792, "Grocery": 0.1260154712222615, "Frozen": 0.018640942918707704, "Detergents_Paper": 0.04374646289572852, "Delicassen": 0.012339575899646398}}, {"id": 90, "variables_originales": {"Fresh": 16933.0, "Milk": 2209.0, "Grocery": 3389.0, "Frozen": 7849.0, "Detergents_Paper": 210.0, "Delicassen": 1534.0}, "variables_escaladas": {"Fresh": 0.39046325446235464, "Milk": -0.486607828345004, "Grocery": -0.48062635721756025, "Frozen": 0.9851344490972055, "Detergents_Paper": -0.560951300675412, "Delicassen": 0.0032409908912427858}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.00347023187409552, "Milk": 0.07416185968032736, "Grocery": 0.09342935608818592, "Frozen": 0.015821219658450094, "Detergents_Paper": 0.14395778006906348, "Delicassen": -0.00010128232323046148}}, {"id": 91, "variables_originales": {"Fresh": 491.0, "Milk": 10473.0, "Grocery": 11532.0, "Frozen": 744.0, "Detergents_Paper": 5611.0, "Delicassen": 224.0}, "variables_escaladas": {"Fresh": -0.9110539413688146, "Milk": 0.634392731789721, "Grocery": 0.37722164124111457, "Frozen": -0.4800697293727022, "Detergents_Paper": 0.5731328121224837, "Delicassen": -0.4618093326617426}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.09, "probabilidad_retail": 0.91, "shap": {"Fresh": 0.0012762416227847077, "Milk": 0.07478054130293363, "Grocery": 0.16936409944949943, "Frozen": 0.02880517177858987, "Detergents_Paper": 0.29814422103852234, "Delicassen": 0.013831023508968232}}, {"id": 92, "variables_originales": {"Fresh": 5550.0, "Milk": 12729.0, "Grocery": 16767.0, "Frozen": 864.0, "Detergents_Paper": 12420.0, "Delicassen": 797.0}, "variables_escaladas": {"Fresh": -0.5105932009655859, "Milk": 0.9404161180026857, "Grocery": 0.92871792908726, "Frozen": -0.45532314226272486, "Detergents_Paper": 2.002864107075432, "Delicassen": -0.2583941911381849}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.0, "probabilidad_retail": 1.0, "shap": {"Fresh": 0.0035859154089037007, "Milk": 0.11216801303507261, "Grocery": 0.17822316448467398, "Frozen": 0.03034872662038575, "Detergents_Paper": 0.3525572457802403, "Delicassen": -0.0006817666279780565}}, {"id": 93, "variables_originales": {"Fresh": 12238.0, "Milk": 7108.0, "Grocery": 6235.0, "Frozen": 1093.0, "Detergents_Paper": 2328.0, "Delicassen": 2079.0}, "variables_escaladas": {"Fresh": 0.018816056163647694, "Milk": 0.17793497708820247, "Grocery": -0.18080621677627465, "Frozen": -0.4080984051945181, "Detergents_Paper": -0.1162206672916047, "Delicassen": 0.1967161254991642}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.24, "probabilidad_retail": 0.76, "shap": {"Fresh": 0.07814057268075182, "Milk": 0.14928119989066277, "Grocery": -0.011982291436887223, "Frozen": 0.040832663643960036, "Detergents_Paper": 0.16352014300005555, "Delicassen": 0.016409010922755353}}, {"id": 94, "variables_originales": {"Fresh": 25606.0, "Milk": 11006.0, "Grocery": 4604.0, "Frozen": 127.0, "Detergents_Paper": 632.0, "Delicassen": 288.0}, "variables_escaladas": {"Fresh": 1.077001305760477, "Milk": 0.7066934697558159, "Grocery": -0.3526286514423803, "Frozen": -0.6073084314298356, "Detergents_Paper": -0.47234113670564487, "Delicassen": -0.43908931685457386}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.87, "probabilidad_retail": 0.13, "shap": {"Fresh": 0.010832447875488907, "Milk": -0.04590688829694663, "Grocery": 0.06403469712320753, "Frozen": -0.03519227956557508, "Detergents_Paper": 0.20218153465131242, "Delicassen": -0.0021508104887861482}}, {"id": 95, "variables_originales": {"Fresh": 117.0, "Milk": 6264.0, "Grocery": 21203.0, "Frozen": 228.0, "Detergents_Paper": 8682.0, "Delicassen": 1111.0}, "variables_escaladas": {"Fresh": -0.9406590643003835, "Milk": 0.0634475045865437, "Grocery": 1.3960412400491515, "Frozen": -0.5864800539456048, "Detergents_Paper": 1.2179712328598171, "Delicassen": -0.1469241135842632}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.02, "probabilidad_retail": 0.98, "shap": {"Fresh": 0.007793722015868597, "Milk": 0.09753330254498167, "Grocery": 0.19453957331145302, "Frozen": 0.013068483473678965, "Detergents_Paper": 0.34335474310439384, "Delicassen": -8.852574907827151e-05}}, {"id": 96, "variables_originales": {"Fresh": 6211.0, "Milk": 337.0, "Grocery": 683.0, "Frozen": 1089.0, "Detergents_Paper": 41.0, "Delicassen": 296.0}, "variables_escaladas": {"Fresh": -0.4582697082977595, "Milk": -0.7405421275429959, "Grocery": -0.7656977908205534, "Frozen": -0.4089232914315174, "Detergents_Paper": -0.596437361601693, "Delicassen": -0.4362493148786778}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.003939599806908577, "Milk": 0.07019642825021587, "Grocery": 0.10716200708785988, "Frozen": -0.008338019295944908, "Detergents_Paper": 0.15246867819528723, "Delicassen": -0.001629992745625504}}, {"id": 97, "variables_originales": {"Fresh": 16260.0, "Milk": 594.0, "Grocery": 1296.0, "Frozen": 848.0, "Detergents_Paper": 445.0, "Delicassen": 258.0}, "variables_escaladas": {"Fresh": 0.33718986480207136, "Milk": -0.7056804208689126, "Grocery": -0.7011195244500307, "Frozen": -0.45862268721072186, "Detergents_Paper": -0.5116067780856127, "Delicassen": -0.4497393242641842}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.016307430088490896, "Milk": 0.0733541057469232, "Grocery": 0.10600974324517556, "Frozen": -0.0077969287707819876, "Detergents_Paper": 0.1631299362925887, "Delicassen": -0.004590725126713751}}, {"id": 98, "variables_originales": {"Fresh": 3062.0, "Milk": 6154.0, "Grocery": 13916.0, "Frozen": 230.0, "Detergents_Paper": 8933.0, "Delicassen": 2784.0}, "variables_escaladas": {"Fresh": -0.7075385107349539, "Milk": 0.048526151535379654, "Grocery": 0.6283710491160355, "Frozen": -0.5860676108271051, "Detergents_Paper": 1.27067538251956, "Delicassen": 0.4469912996250075}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": 1.4145234250120638e-05, "Milk": 0.11298556827238762, "Grocery": 0.18127175042627988, "Frozen": 0.018697031697635074, "Detergents_Paper": 0.32984333943532873, "Delicassen": -0.006610536364583517}}, {"id": 99, "variables_originales": {"Fresh": 381.0, "Milk": 4025.0, "Grocery": 9670.0, "Frozen": 388.0, "Detergents_Paper": 7271.0, "Delicassen": 1371.0}, "variables_escaladas": {"Fresh": -0.9197613304663348, "Milk": -0.24026985433669557, "Grocery": 0.18106384029182654, "Frozen": -0.553484604465635, "Detergents_Paper": 0.9216941206291505, "Delicassen": -0.054624049367640135}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.19, "probabilidad_retail": 0.81, "shap": {"Fresh": 0.009181667227216483, "Milk": -0.030143250146379426, "Grocery": 0.18210995600377897, "Frozen": -0.002339927067875577, "Detergents_Paper": 0.3314257054869888, "Delicassen": -0.004032852802430932}}, {"id": 100, "variables_originales": {"Fresh": 12126.0, "Milk": 3199.0, "Grocery": 6975.0, "Frozen": 480.0, "Detergents_Paper": 3140.0, "Delicassen": 545.0}, "variables_escaladas": {"Fresh": 0.009950350900717945, "Milk": -0.3523156508845275, "Grocery": -0.10284876634530088, "Frozen": -0.5345122210146523, "Detergents_Paper": 0.054280406508041903, "Delicassen": -0.34785425337891185}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.4, "probabilidad_retail": 0.6, "shap": {"Fresh": 0.08005397923164567, "Milk": -0.03701890992915841, "Grocery": 0.01443038974368457, "Frozen": -0.014889184770463273, "Detergents_Paper": 0.2046526231131641, "Delicassen": 0.028972401312425795}}, {"id": 101, "variables_originales": {"Fresh": 9784.0, "Milk": 925.0, "Grocery": 2405.0, "Frozen": 4447.0, "Detergents_Paper": 183.0, "Delicassen": 297.0}, "variables_escaladas": {"Fresh": -0.1754378787937595, "Milk": -0.6607807130513189, "Grocery": -0.5842886967095577, "Frozen": 0.2835687045293482, "Detergents_Paper": -0.5666206713559421, "Delicassen": -0.43589431463169076}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.005070940202607186, "Milk": 0.070333344019764, "Grocery": 0.09934694810347817, "Frozen": 0.007722502631484783, "Detergents_Paper": 0.1523114955569951, "Delicassen": -0.0008446488104135876}}, {"id": 102, "variables_originales": {"Fresh": 583.0, "Milk": 685.0, "Grocery": 2216.0, "Frozen": 469.0, "Detergents_Paper": 954.0, "Delicassen": 18.0}, "variables_escaladas": {"Fresh": -0.9037713977599794, "Milk": -0.6933363924356769, "Grocery": -0.6041994509412524, "Frozen": -0.5367806581664002, "Detergents_Paper": -0.4047286419230264, "Delicassen": -0.5349393835410671}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.0016438797498068165, "Milk": 0.07801865102976555, "Grocery": 0.11257339581166749, "Frozen": 0.004830323535703631, "Detergents_Paper": 0.11046195164219688, "Delicassen": 0.009558259029174558}}, {"id": 103, "variables_originales": {"Fresh": 1073.0, "Milk": 9679.0, "Grocery": 15445.0, "Frozen": 61.0, "Detergents_Paper": 5980.0, "Delicassen": 1265.0}, "variables_escaladas": {"Fresh": -0.8649839372346617, "Milk": 0.5266876924931368, "Grocery": 0.7894479973713853, "Frozen": -0.6209190543403231, "Detergents_Paper": 0.650614211423062, "Delicassen": -0.09225407554826338}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.16, "probabilidad_retail": 0.84, "shap": {"Fresh": 0.0105060236380646, "Milk": 0.09873758749543818, "Grocery": 0.1304745135231226, "Frozen": -0.01757263171282795, "Detergents_Paper": 0.2874172046948834, "Delicassen": 0.006638601062617463}}, {"id": 104, "variables_originales": {"Fresh": 688.0, "Milk": 5491.0, "Grocery": 11091.0, "Frozen": 833.0, "Detergents_Paper": 4239.0, "Delicassen": 436.0}, "variables_escaladas": {"Fresh": -0.8954597990759827, "Milk": -0.04140891276390916, "Grocery": 0.33076321470049375, "Frozen": -0.461716010599469, "Detergents_Paper": 0.28504479087480494, "Delicassen": -0.3865492803004961}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.15, "probabilidad_retail": 0.85, "shap": {"Fresh": 0.0012240153492784685, "Milk": 0.04198576366140474, "Grocery": 0.14486890380731815, "Frozen": 0.034800545544236436, "Detergents_Paper": 0.29801993099309826, "Delicassen": 0.00530213934596199}}, {"id": 105, "variables_originales": {"Fresh": 39679.0, "Milk": 3944.0, "Grocery": 4955.0, "Frozen": 1364.0, "Detergents_Paper": 523.0, "Delicassen": 2235.0}, "variables_escaladas": {"Fresh": 2.1909930036641407, "Milk": -0.25125739612891634, "Grocery": -0.3156515364406617, "Frozen": -0.35221236263781935, "Detergents_Paper": -0.4952285961196368, "Delicassen": 0.25209616402913804}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.95, "probabilidad_retail": 0.05, "shap": {"Fresh": 0.03375839847419795, "Milk": 0.026859552239956213, "Grocery": 0.053898160134785704, "Frozen": -0.02091423958619153, "Detergents_Paper": 0.18408694741683496, "Delicassen": -0.0038901173808820544}}, {"id": 106, "variables_originales": {"Fresh": 355.0, "Milk": 7704.0, "Grocery": 14682.0, "Frozen": 398.0, "Detergents_Paper": 8077.0, "Delicassen": 303.0}, "variables_escaladas": {"Fresh": -0.9218194406166578, "Milk": 0.2587815808926913, "Grocery": 0.7090675451026921, "Frozen": -0.5514223888731369, "Detergents_Paper": 1.090935334277568, "Delicassen": -0.4337643131497687}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.04, "probabilidad_retail": 0.96, "shap": {"Fresh": 0.007061358815653946, "Milk": 0.0864977474290009, "Grocery": 0.17413032310075996, "Frozen": 0.016886522953286628, "Detergents_Paper": 0.3571047691793495, "Delicassen": -0.005479422776753111}}, {"id": 107, "variables_originales": {"Fresh": 10290.0, "Milk": 1981.0, "Grocery": 2232.0, "Frozen": 1038.0, "Detergents_Paper": 168.0, "Delicassen": 2125.0}, "variables_escaladas": {"Fresh": -0.13538388894516618, "Milk": -0.517535723760144, "Grocery": -0.6025138844454476, "Frozen": -0.41944059095325775, "Detergents_Paper": -0.5697703217340143, "Delicassen": 0.21304613686056675}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.0037399147417761175, "Milk": 0.07812375676831726, "Grocery": 0.10166657023405372, "Frozen": -0.006622232477950198, "Detergents_Paper": 0.15732190066597448, "Delicassen": -0.0029513791499182185}}, {"id": 108, "variables_originales": {"Fresh": 5876.0, "Milk": 6157.0, "Grocery": 2933.0, "Frozen": 839.0, "Detergents_Paper": 370.0, "Delicassen": 4478.0}, "variables_escaladas": {"Fresh": -0.484787666003844, "Milk": 0.04893309752768413, "Grocery": -0.5286650023479981, "Frozen": -0.4604786812439701, "Detergents_Paper": -0.5273550299759742, "Delicassen": 1.0483617180210054}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.94, "probabilidad_retail": 0.06, "shap": {"Fresh": 0.009557618105023294, "Milk": -0.07691399109866694, "Grocery": 0.14782343030954054, "Frozen": -0.016394946200693816, "Detergents_Paper": 0.21191782640102655, "Delicassen": -0.012191236217528498}}, {"id": 109, "variables_originales": {"Fresh": 22039.0, "Milk": 8384.0, "Grocery": 34792.0, "Frozen": 42.0, "Detergents_Paper": 12591.0, "Delicassen": 4430.0}, "variables_escaladas": {"Fresh": 0.7946444247527055, "Milk": 0.3510226724817055, "Grocery": 2.8276139345173976, "Frozen": -0.6248372639660695, "Detergents_Paper": 2.038770121385456, "Delicassen": 1.0313217061656288}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.11, "probabilidad_retail": 0.89, "shap": {"Fresh": -0.007031685027540711, "Milk": 0.11117703332935264, "Grocery": 0.17872086441752416, "Frozen": -0.019998303421732717, "Detergents_Paper": 0.3070573814194828, "Delicassen": -0.003723992015788066}}, {"id": 110, "variables_originales": {"Fresh": 19046.0, "Milk": 2770.0, "Grocery": 2469.0, "Frozen": 8853.0, "Detergents_Paper": 483.0, "Delicassen": 2708.0}, "variables_escaladas": {"Fresh": 0.5577242832174489, "Milk": -0.4105089277840673, "Grocery": -0.5775464307263384, "Frozen": 1.1921808945840158, "Detergents_Paper": -0.5036276637944963, "Delicassen": 0.42001128085399464}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": 0.0019124129599515267, "Milk": 0.05024000191459807, "Grocery": 0.0961454963694247, "Frozen": 0.022814691565289022, "Detergents_Paper": 0.14889766666682983, "Delicassen": 0.0037884318226081353}}, {"id": 111, "variables_originales": {"Fresh": 9385.0, "Milk": 1530.0, "Grocery": 1422.0, "Frozen": 3019.0, "Detergents_Paper": 227.0, "Delicassen": 684.0}, "variables_escaladas": {"Fresh": -0.20702195379294672, "Milk": -0.5787132712699167, "Grocery": -0.6878456882955675, "Frozen": -0.01091568207938201, "Detergents_Paper": -0.5573816969135967, "Delicassen": -0.2985092190477172}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.01336719943553644, "Milk": 0.07298371845645013, "Grocery": 0.09088409516635641, "Frozen": 0.0024833210161572315, "Detergents_Paper": 0.15997484093696884, "Delicassen": 0.000839925158305067}}, {"id": 112, "variables_originales": {"Fresh": 2153.0, "Milk": 1115.0, "Grocery": 6684.0, "Frozen": 4324.0, "Detergents_Paper": 2894.0, "Delicassen": 411.0}, "variables_escaladas": {"Fresh": -0.7794932079135534, "Milk": -0.6350074668720356, "Grocery": -0.13350500698775136, "Frozen": 0.25820345274162143, "Detergents_Paper": 0.0026261403076563573, "Delicassen": -0.3954242864751714}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.71, "probabilidad_retail": 0.29, "shap": {"Fresh": 0.043140900310906845, "Milk": 0.08738110195186773, "Grocery": 0.020968028217830274, "Frozen": 0.007906097452359645, "Detergents_Paper": -0.10239374027847103, "Delicassen": -0.02320368635579223}}, {"id": 113, "variables_originales": {"Fresh": 2647.0, "Milk": 2761.0, "Grocery": 2313.0, "Frozen": 907.0, "Detergents_Paper": 95.0, "Delicassen": 1827.0}, "variables_escaladas": {"Fresh": -0.7403891150574169, "Milk": -0.4117297657609807, "Grocery": -0.5939807040604356, "Frozen": -0.446455615214983, "Detergents_Paper": -0.5850986202406329, "Delicassen": 0.10725606325843724}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.97, "probabilidad_retail": 0.03, "shap": {"Fresh": -0.015166777369015646, "Milk": 0.0405444415842032, "Grocery": 0.12277442085896034, "Frozen": -0.0049402033223926774, "Detergents_Paper": 0.15381164090208999, "Delicassen": -0.0032248213551439656}}, {"id": 114, "variables_originales": {"Fresh": 15354.0, "Milk": 2102.0, "Grocery": 2828.0, "Frozen": 8366.0, "Detergents_Paper": 386.0, "Delicassen": 1027.0}, "variables_escaladas": {"Fresh": 0.2654726418715861, "Milk": -0.5011222354038636, "Grocery": -0.5397265324767173, "Frozen": 1.0917509952293578, "Detergents_Paper": -0.5239954029060304, "Delicassen": -0.1767441343311722}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.97, "probabilidad_retail": 0.03, "shap": {"Fresh": -0.012110451763661543, "Milk": 0.07360839724076428, "Grocery": 0.08940715113660146, "Frozen": 0.002676059377686298, "Detergents_Paper": 0.14152817923700145, "Delicassen": -0.0013106339296909502}}, {"id": 115, "variables_originales": {"Fresh": 40721.0, "Milk": 3916.0, "Grocery": 5876.0, "Frozen": 532.0, "Detergents_Paper": 2587.0, "Delicassen": 1278.0}, "variables_escaladas": {"Fresh": 2.2734757258424696, "Milk": -0.2550555587237581, "Grocery": -0.2186261150258957, "Frozen": -0.5237886999336622, "Detergents_Paper": -0.06183670409688983, "Delicassen": -0.08763907233743223}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.68, "probabilidad_retail": 0.32, "shap": {"Fresh": -0.013052278771371776, "Milk": 0.05445187333631756, "Grocery": 0.05878785911431546, "Frozen": 0.003209255207772988, "Detergents_Paper": -0.1376924197862741, "Delicassen": 0.03809441219794121}}, {"id": 116, "variables_originales": {"Fresh": 286.0, "Milk": 1208.0, "Grocery": 5241.0, "Frozen": 2515.0, "Detergents_Paper": 153.0, "Delicassen": 1442.0}, "variables_escaladas": {"Fresh": -0.9272813483232841, "Milk": -0.6223921411105968, "Grocery": -0.28552203532815024, "Frozen": -0.11485134794128679, "Detergents_Paper": -0.5729199721120867, "Delicassen": -0.029419031831562296}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.93, "probabilidad_retail": 0.07, "shap": {"Fresh": -0.011859876135374625, "Milk": 0.06992584768499895, "Grocery": 0.03818305581992716, "Frozen": 0.002061065863815361, "Detergents_Paper": 0.16190086656518637, "Delicassen": -0.006412258499852029}}, {"id": 117, "variables_originales": {"Fresh": 7034.0, "Milk": 1492.0, "Grocery": 2405.0, "Frozen": 12569.0, "Detergents_Paper": 299.0, "Delicassen": 1117.0}, "variables_escaladas": {"Fresh": -0.39312260623176676, "Milk": -0.5838679205057733, "Grocery": -0.5842886967095577, "Frozen": 1.9585002087563137, "Detergents_Paper": -0.5422633750988497, "Delicassen": -0.14479411210234114}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.0010981727969518983, "Milk": 0.06736161088409047, "Grocery": 0.08718016350481221, "Frozen": 0.024843658517780746, "Detergents_Paper": 0.13919254883970802, "Delicassen": 0.006318892349261537}}, {"id": 118, "variables_originales": {"Fresh": 37036.0, "Milk": 7152.0, "Grocery": 8253.0, "Frozen": 2995.0, "Detergents_Paper": 20.0, "Delicassen": 3.0}, "variables_escaladas": {"Fresh": 1.9817781910755399, "Milk": 0.18390351830866808, "Grocery": 0.03178585750711056, "Frozen": -0.015864999501377475, "Detergents_Paper": -0.6008468721309943, "Delicassen": -0.5402643872458722}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.9, "probabilidad_retail": 0.1, "shap": {"Fresh": 0.05859523313937878, "Milk": -0.03629874252864041, "Grocery": -0.029452073424412195, "Frozen": 0.0032156545736422653, "Detergents_Paper": 0.24105049007018972, "Delicassen": -0.013311860531457111}}, {"id": 119, "variables_originales": {"Fresh": 10850.0, "Milk": 7555.0, "Grocery": 14961.0, "Frozen": 188.0, "Detergents_Paper": 6899.0, "Delicassen": 46.0}, "variables_escaladas": {"Fresh": -0.09105536263051742, "Milk": 0.23856992994156911, "Grocery": 0.7384596108732889, "Frozen": -0.5947289163155971, "Detergents_Paper": 0.8435827912529577, "Delicassen": -0.5249993766254307}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.1, "probabilidad_retail": 0.9, "shap": {"Fresh": 0.025840799506214204, "Milk": 0.07982311533468196, "Grocery": 0.13494381165567282, "Frozen": 0.010327486569018064, "Detergents_Paper": 0.34784462256533905, "Delicassen": -0.022578536929628096}}, {"id": 120, "variables_originales": {"Fresh": 9155.0, "Milk": 1897.0, "Grocery": 5167.0, "Frozen": 2714.0, "Detergents_Paper": 228.0, "Delicassen": 1113.0}, "variables_escaladas": {"Fresh": -0.2252283128150346, "Milk": -0.5289302115446692, "Grocery": -0.2933177803712476, "Frozen": -0.0738132576505744, "Detergents_Paper": -0.5571717202217252, "Delicassen": -0.14621411309028917}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.008630190663914785, "Milk": 0.07242841976339187, "Grocery": 0.04157875664484903, "Frozen": 0.008377325328202621, "Detergents_Paper": 0.17897806571833494, "Delicassen": 0.021066324507837103}}, {"id": 121, "variables_originales": {"Fresh": 7274.0, "Milk": 659.0, "Grocery": 1499.0, "Frozen": 784.0, "Detergents_Paper": 70.0, "Delicassen": 659.0}, "variables_escaladas": {"Fresh": -0.3741246663826316, "Milk": -0.6968632577023156, "Grocery": -0.6797338995345067, "Frozen": -0.47182086700270975, "Detergents_Paper": -0.5903480375374199, "Delicassen": -0.3073842252223925}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.0037646114525626555, "Milk": 0.07546638652288869, "Grocery": 0.09798843321432742, "Frozen": -0.006565335573062705, "Detergents_Paper": 0.16161424888043915, "Delicassen": -0.0009404202933289822}}, {"id": 122, "variables_originales": {"Fresh": 16117.0, "Milk": 46197.0, "Grocery": 92780.0, "Frozen": 1026.0, "Detergents_Paper": 40827.0, "Delicassen": 2944.0}, "variables_escaladas": {"Fresh": 0.325870258975295, "Milk": 5.480305608151401, "Grocery": 8.936528306938083, "Frozen": -0.4219152496642555, "Detergents_Paper": 7.967671993068733, "Delicassen": 0.5037913391429294}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.02, "probabilidad_retail": 0.98, "shap": {"Fresh": 0.02461458038601931, "Milk": 0.1118805665890938, "Grocery": 0.17923091185221543, "Frozen": 0.027114109367715387, "Detergents_Paper": 0.31530935544474176, "Delicassen": -0.0019482249384876217}}, {"id": 123, "variables_originales": {"Fresh": 1420.0, "Milk": 10810.0, "Grocery": 16267.0, "Frozen": 1593.0, "Detergents_Paper": 6766.0, "Delicassen": 1838.0}, "variables_escaladas": {"Fresh": -0.8375160825361204, "Milk": 0.6801063315919237, "Grocery": 0.8760439760933588, "Frozen": -0.3049876255696126, "Detergents_Paper": 0.81565589123405, "Delicassen": 0.11116106597529436}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.18, "probabilidad_retail": 0.82, "shap": {"Fresh": -0.006181591630367494, "Milk": 0.05555509117243003, "Grocery": 0.1295945930187325, "Frozen": 0.010857238595807001, "Detergents_Paper": 0.29392732034095104, "Delicassen": 0.012448647203745436}}, {"id": 124, "variables_originales": {"Fresh": 3.0, "Milk": 2920.0, "Grocery": 6252.0, "Frozen": 440.0, "Detergents_Paper": 223.0, "Delicassen": 709.0}, "variables_escaladas": {"Fresh": -0.9496830857287227, "Milk": -0.3901616281688436, "Grocery": -0.17901530237448202, "Frozen": -0.5427610833846448, "Detergents_Paper": -0.5582216036810826, "Delicassen": -0.2896342128730419}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.92, "probabilidad_retail": 0.08, "shap": {"Fresh": -0.023522907494484706, "Milk": 0.03016914640703647, "Grocery": 0.04327904419215678, "Frozen": 0.0035461364667810475, "Detergents_Paper": 0.18210905021007884, "Delicassen": 0.008218231517132732}}, {"id": 125, "variables_originales": {"Fresh": 11594.0, "Milk": 7779.0, "Grocery": 12144.0, "Frozen": 3252.0, "Detergents_Paper": 8035.0, "Delicassen": 3029.0}, "variables_escaladas": {"Fresh": -0.03216174909819836, "Milk": 0.2689552307003032, "Grocery": 0.44169455970564964, "Frozen": 0.03713394122582397, "Detergents_Paper": 1.0821163132189657, "Delicassen": 0.5339663601368254}, "prediccion": 1, "canal": "Retail", "probabilidad_horeca": 0.06, "probabilidad_retail": 0.94, "shap": {"Fresh": 0.024030868391729472, "Milk": 0.09989231443169015, "Grocery": 0.13438360132166974, "Frozen": 0.00998137325929354, "Detergents_Paper": 0.3498558096412813, "Delicassen": -0.0019426683443659442}}, {"id": 126, "variables_originales": {"Fresh": 1289.0, "Milk": 3328.0, "Grocery": 2022.0, "Frozen": 531.0, "Detergents_Paper": 255.0, "Delicassen": 1774.0}, "variables_escaladas": {"Fresh": -0.8478857913704401, "Milk": -0.3348169732154351, "Grocery": -0.6246369447028861, "Frozen": -0.5239949214929119, "Detergents_Paper": -0.551502349541195, "Delicassen": 0.08844105016812562}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.005682495980588094, "Milk": 0.04229079205524857, "Grocery": 0.12454909049442768, "Frozen": 0.0009115511133883045, "Detergents_Paper": 0.15261915863373468, "Delicassen": -0.0008893950175099164}}, {"id": 127, "variables_originales": {"Fresh": 7149.0, "Milk": 2247.0, "Grocery": 1242.0, "Frozen": 1619.0, "Detergents_Paper": 1226.0, "Delicassen": 128.0}, "variables_escaladas": {"Fresh": -0.3840194267207228, "Milk": -0.4814531791091473, "Grocery": -0.706808311373372, "Frozen": -0.29962586502911753, "Detergents_Paper": -0.3476149817339822, "Delicassen": -0.49588935637249576}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.99, "probabilidad_retail": 0.01, "shap": {"Fresh": -0.005747522314792258, "Milk": 0.08068764089944981, "Grocery": 0.11476554295443865, "Frozen": -0.006825308358975271, "Detergents_Paper": 0.14060647046205896, "Delicassen": -0.009688122343478815}}, {"id": 128, "variables_originales": {"Fresh": 8885.0, "Milk": 2428.0, "Grocery": 1777.0, "Frozen": 1777.0, "Detergents_Paper": 430.0, "Delicassen": 610.0}, "variables_escaladas": {"Fresh": -0.2466009951453117, "Milk": -0.45690077090677733, "Grocery": -0.6504471816698977, "Frozen": -0.2670428586676474, "Detergents_Paper": -0.5147564284636851, "Delicassen": -0.3247792373247561}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.006637989946735021, "Milk": 0.06906205269061043, "Grocery": 0.10100206297351819, "Frozen": -0.0059976882112668045, "Detergents_Paper": 0.16753644175196034, "Delicassen": -0.0011661779593860684}}, {"id": 129, "variables_originales": {"Fresh": 622.0, "Milk": 55.0, "Grocery": 137.0, "Frozen": 75.0, "Detergents_Paper": 7.0, "Delicassen": 8.0}, "variables_escaladas": {"Fresh": -0.9006842325344949, "Milk": -0.7787950508196164, "Grocery": -0.8232177474898936, "Frozen": -0.6180319525108258, "Detergents_Paper": -0.6035765691253236, "Delicassen": -0.5384893860109372}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.96, "probabilidad_retail": 0.04, "shap": {"Fresh": 0.00553714727895736, "Milk": 0.06419699696981358, "Grocery": 0.09372780464075509, "Frozen": -0.018240002770043454, "Detergents_Paper": 0.13086416791513922, "Delicassen": 0.007712587264079471}}, {"id": 130, "variables_originales": {"Fresh": 22615.0, "Milk": 5410.0, "Grocery": 7198.0, "Frozen": 3915.0, "Detergents_Paper": 1777.0, "Delicassen": 5185.0}, "variables_escaladas": {"Fresh": 0.8402394803906299, "Milk": -0.05239645455612996, "Grocery": -0.07935618331002095, "Frozen": 0.1738588350084487, "Detergents_Paper": -0.23191782451279344, "Delicassen": 1.2993468926408227}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 0.66, "probabilidad_retail": 0.34, "shap": {"Fresh": 0.0013281010526874186, "Milk": -0.07502085960407069, "Grocery": 0.053541288919250224, "Frozen": 0.030258639885087948, "Detergents_Paper": -0.03229712724540313, "Delicassen": 0.005988658291149575}}, {"id": 131, "variables_originales": {"Fresh": 12377.0, "Milk": 865.0, "Grocery": 3204.0, "Frozen": 1398.0, "Detergents_Paper": 149.0, "Delicassen": 452.0}, "variables_escaladas": {"Fresh": 0.029819029659605152, "Milk": -0.6689196328974084, "Grocery": -0.5001157198253037, "Frozen": -0.34520082962332577, "Detergents_Paper": -0.5737598788795726, "Delicassen": -0.38086927634870393}, "prediccion": 0, "canal": "Horeca", "probabilidad_horeca": 1.0, "probabilidad_retail": 0.0, "shap": {"Fresh": -0.007950028803569072, "Milk": 0.07194967553447622, "Grocery": 0.09992047648179395, "Frozen": -0.005498789785986743, "Detergents_Paper": 0.16736033238751516, "Delicassen": -0.0019829645155285936}}];
+
+
+
+let grafico;
+
+
+
+
+
+
+function actualizarValor(variable){
+
+
+document.getElementById(variable+"_valor").innerHTML =
+
+Number(
+document.getElementById(variable).value
+)
+.toLocaleString("en-US");
+
+
+
+actualizar();
+
+
+}
+
+
+
+
+
+
+
+
+function distancia(a,b){
+
+
+let suma=0;
+
+
+for(let variable in a){
+
+
+suma += Math.pow(
+
+a[variable]-b[variable],
+
+2
+
+);
+
+
+}
+
+
+return Math.sqrt(suma);
+
+
+}
+
+
+
+
+
+
+
+function clienteMasCercano(){
+
+
+
+let entrada={
+
+
+Fresh:
+parseFloat(document.getElementById("Fresh").value),
+
+
+Milk:
+parseFloat(document.getElementById("Milk").value),
+
+
+Grocery:
+parseFloat(document.getElementById("Grocery").value),
+
+
+Frozen:
+parseFloat(document.getElementById("Frozen").value),
+
+
+Detergents_Paper:
+parseFloat(document.getElementById("Detergents_Paper").value),
+
+
+Delicassen:
+parseFloat(document.getElementById("Delicassen").value)
+
+
+};
+
+
+
+
+let mejor=null;
+
+let menor=Infinity;
+
+
+
+
+clientes.forEach(cliente=>{
+
+
+let d = distancia(
+
+entrada,
+
+cliente.variables_originales
+
+);
+
+
+
+if(d < menor){
+
+
+menor=d;
+
+mejor=cliente;
+
+
+}
+
+
+});
+
+
+
+return mejor;
+
+
+}
+
+
+
+
+
+
+
+
+
+function actualizar(){
+
+
+
+let cliente = clienteMasCercano();
+
+
+
+if(!cliente){
+
+return;
+
+}
+
+
+
+
+let resultado=document.getElementById("resultado");
+
+
+
+resultado.innerHTML = cliente.canal;
+
+
+
+resultado.className =
+
+"resultado " +
+
+(cliente.canal=="Retail" ? "retail":"horeca");
+
+
+
+
+
+
+document.getElementById("ph").innerHTML =
+
+(cliente.probabilidad_horeca*100)
+.toFixed(1)+"%";
+
+
+
+
+
+document.getElementById("pr").innerHTML =
+
+(cliente.probabilidad_retail*100)
+.toFixed(1)+"%";
+
+
+
+
+
+
+
+document.getElementById("barraHoreca").style.width =
+
+(cliente.probabilidad_horeca*100)+"%";
+
+
+
+
+
+document.getElementById("barraRetail").style.width =
+
+(cliente.probabilidad_retail*100)+"%";
+
+
+
+
+
+crearGraficoSHAP(cliente.shap);
+
+
+
+}
+
+
+
+
+
+
+
+
+
+
+function crearGraficoSHAP(shap){
+
+
+let datos = [];
+
+
+
+for(let variable in shap){
+
+
+datos.push({
+
+variable: variable,
+
+valor: shap[variable]
+
+});
+
+
+}
+
+
+
+
+// Ordenar por impacto absoluto
+
+datos.sort(
+
+(a,b)=>Math.abs(b.valor)-Math.abs(a.valor)
+
+);
+
+
+
+
+
+let etiquetas = datos.map(
+x=>x.variable
+);
+
+
+
+let valores = datos.map(
+x=>x.valor
+);
+
+
+
+
+// Colores dinámicos según impacto
+
+let colores = datos.map(
+
+x => x.valor >= 0
+
+? "#d97706"   // naranja = Retail
+
+: "#2563eb"   // azul = Horeca
+
+);
+
+
+
+
+
+
+if(grafico){
+
+grafico.destroy();
+
+}
+
+
+
+
+
+grafico = new Chart(
+
+document.getElementById("shapChart"),
+
+{
+
+
+type:"bar",
+
+
+
+data:{
+
+
+labels:etiquetas,
+
+
+
+datasets:[{
+
+
+label:"Impacto SHAP",
+
+
+
+data:valores,
+
+
+
+backgroundColor:colores
+
+
+
+}]
+
+
+},
+
+
+
+
+options:{
+
+
+indexAxis:"y",
+
+
+
+plugins:{
+
+
+legend:{
+
+
+display:false
+
+
+},
+
+
+
+tooltip:{
+
+
+
+callbacks:{
+
+
+
+label:function(context){
+
+
+
+let valor=context.raw;
+
+
+
+return (
+
+valor>=0
+
+? "Favorece Retail: "
+
+: "Favorece Horeca: "
+
+)
+
++
+
+valor.toFixed(3);
+
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+
+}
+
+
+
+);
+
+
+
+
+}
+window.onload=function(){
+
+
+
+[
+"Fresh",
+"Milk",
+"Grocery",
+"Frozen",
+"Detergents_Paper",
+"Delicassen"
+
+]
+
+.forEach(actualizarValor);
+
+
+
+actualizar();
+
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+</html>
